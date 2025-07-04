@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ACPC - Dashboard</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com "></script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(to right, #38BDF8, #A855F7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-white">
+
+    <!-- Header -->
+    <header class="p-6 bg-black border-b border-gray-700 text-center">
+        <h1 class="text-3xl font-bold gradient-text">Amity Competitive Programming Club</h1>
+        <nav class="mt-4 space-x-6">
+            <a href="../index.html" class="hover:text-blue-400">Home</a>
+            <a href="../about.html" class="hover:text-blue-400">About</a>
+            <a href="../events.html" class="hover:text-blue-400">Events</a>
+            <a href="../resources.html" class="hover:text-blue-400">Resources</a>
+            <a href="../blog.html" class="hover:text-blue-400">Blog</a>
+            <a href="#" class="hover:text-blue-400">Leaderboard</a>
+            <a href="#" class="hover:text-blue-400">Dashboard</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-20 bg-gradient-to-br from-gray-900 via-blue-900/20 to-purple-900/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
+                ACPC <span class="gradient-text">Dashboard</span>
+            </h1>
+            <p class="text-xl text-gray-300 max-w-4xl mx-auto">
+                Your personal hub for contests, resources, and progress tracking.
+            </p>
+        </div>
+    </section>
+
+    <!-- User Profile -->
+    <section class="py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center p-6 glass border-white/10 rounded-lg shadow-md mb-10">
+                <div
+                    class="w-20 h-20 rounded-full bg-gradient-to-br from-acpcblue/20 to-acpcpurple/40 flex items-center justify-center mb-4 md:mb-0 md:mr-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="w-10 h-10 text-acpcblue">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM12 12.75a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM20.25 12.75a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM6.75 12.75a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" />
+                    </svg>
+                </div>
+                <div class="text-center md:text-left">
+                    <h2 class="text-2xl font-bold text-white">Swayam Kohli</h2>
+                    <p class="text-gray-300 text-sm">swayam@example.com</p>
+                    <span
+                        class="inline-block mt-2 px-3 py-1 text-xs font-medium bg-gradient-to-r from-acpccyan/20 to-acpcblue/20 text-acpccyan border border-acpccyan/30 rounded-full">
+                        President
+                    </span>
+                    <p class="text-sm text-gray-400 mt-2">Joined since September 15, 2023</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Cards -->
+    <section class="py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="glass border-white/10 p-6 rounded-lg hover:border-white/20 transition-all duration-300">
+                    <h3 class="text-sm uppercase tracking-wide text-gray-400">Total Contests</h3>
+                    <p class="text-3xl font-bold text-white mt-1">24</p>
+                    <p class="text-xs text-gray-400 mt-1 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-3 h-3 mr-1">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M2.25 18 9 11.25l4.306 4.306a9.001 9.001 0 0 0 .358 12.015c-.215.03-.43.056-.647.077H2.25Zm0 0V13.5H9v4.125L2.25 18Z" />
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M18 13.5h-2.25A9.001 9.001 0 0 1 12 12c-.432 0-.856.029-1.272.081A5.99 5.99 0 0 0 12 12v2.25c0 .414.336.75.75.75h4.125A9.001 9.001 0 0 1 18 13.5ZM12 12h.008v.008H12V12Z" />
+                        </svg>
+                        Up from last week
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="glass border-white/10 p-6 rounded-lg hover:border-white/20 transition-all duration-300">
+                    <h3 class="text-sm uppercase tracking-wide text-gray-400">Active Contests</h3>
+                    <p class="text-3xl font-bold text-white mt-1">8</p>
+                    <p class="text-xs text-gray-400 mt-1 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-3 h-3 mr-1">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 3v17.25m0 0c-6.732 0-12-5.268-12-12 0 1.387.246 2.73 0.707 4M12 19.25V21m0-17.25c6.732 0 12 5.268 12 12 0 1.387-.246 2.73-.707 4M12 21c-6.732 0-12-5.268-12-12 0-1.387.246-2.73.707-4" />
+                        </svg>
+                        2 upcoming this week
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="glass border-white/10 p-6 rounded-lg hover:border-white/20 transition-all duration-300">
+                    <h3 class="text-sm uppercase tracking-wide text-gray-400">Top Scorer</h3>
+                    <p class="text-3xl font-bold text-white mt-1">Swayam Kohli</p>
+                    <p class="text-xs text-gray-400 mt-1 flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="currentColor" class="w-3 h-3 mr-1">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M17.25 6.75 19.5 9m-7.5 7.5 2.25-2.25" />
+                        </svg>
+                        Score: 985
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Participation History -->
+    <section class="py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass border-white/10 rounded-lg overflow-hidden">
+                <div class="p-6">
+                    <h2 class="text-xl font-bold text-white mb-4">Participation History</h2>
+                    <table class="min-w-full table-auto">
+                        <thead>
+                            <tr class="text-left text-gray-400 text-sm">
+                                <th class="pb-3">Event</th>
+                                <th class="pb-3">Date</th>
+                                <th class="pb-3">Status</th>
+                                <th class="pb-3">Rank</th>
+                                <th class="pb-3">Score</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-700">
+                            <tr class="text-sm text-gray-300">
+                                <td class="py-3 font-medium">Weekly Coding Contest #3</td>
+                                <td class="py-3">April 10, 2025</td>
+                                <td class="py-3"><span
+                                        class="bg-green-500/20 text-green-400 px-2 py-1 rounded text-xs">Completed</span>
+                                </td>
+                                <td class="py-3">1</td>
+                                <td class="py-3">985</td>
+                            </tr>
+                            <tr class="text-sm text-gray-300">
+                                <td class="py-3 font-medium">Competitive Programming Workshop</td>
+                                <td class="py-3">April 15, 2025</td>
+                                <td class="py-3"><span
+                                        class="bg-blue-500/20 text-blue-400 px-2 py-1 rounded text-xs">Attended</span>
+                                </td>
+                                <td class="py-3">-</td>
+                                <td class="py-3">-</td>
+                            </tr>
+                            <tr class="text-sm text-gray-300">
+                                <td class="py-3 font-medium">ACPC Hackathon 2025</td>
+                                <td class="py-3">April 20, 2025</td>
+                                <td class="py-3"><span
+                                        class="bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded text-xs">Upcoming</span>
+                                </td>
+                                <td class="py-3">-</td>
+                                <td class="py-3">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events & Saved Resources -->
+    <section class="py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Upcoming Events -->
+                <div>
+                    <h2 class="text-xl font-bold text-white mb-4">Upcoming Events</h2>
+                    <div class="glass border-white/10 rounded-lg p-6">
+                        <ul class="space-y-4">
+                            <li class="border-b border-white/10 pb-4">
+                                <h3 class="font-semibold text-white">Weekly Coding Contest #3</h3>
+                                <div class="flex items-center text-sm text-gray-400 mt-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="w-4 h-4 mr-1">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M6.75 3V2.25H17.25V3M10.5 3h3m-13.5 4.5h16.5M7.25 18.75c-.621 0-1.125-.504-1.125-1.125V10.5c0-1.243.717-2.31 1.752-2.71 1.035-.401 2.14-.17 3.043.634L12 9.99l1.406-1.118c.903-.704 2.008-.935 3.043-.534C17.486 8.739 18.25 9.806 18.25 11.05v7.025c0 .621-.504 1.125-1.125 1.125H7.25Z" />
+                                    </svg>
+                                    April 10, 2025
+                                </div>
+                            </li>
+                            <li class="border-b border-white/10 pb-4">
+                                <h3 class="font-semibold text-white">ACPC Hackathon 2025</h3>
+                                <div class="flex items-center text-sm text-gray-400 mt-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="w-4 h-4 mr-1">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M6.75 3V2.25H17.25V3M10.5 3h3M9.06 8.78L7.93 7.65M16.07 8.78l1.13-1.13M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008ZM12 12a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM20.25 12a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0ZM4.5 12a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z" />
+                                    </svg>
+                                    April 20, 2025
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Saved Resources -->
+                <div>
+                    <h2 class="text-xl font-bold text-white mb-4">Saved Resources</h2>
+                    <div class="glass border-white/10 rounded-lg p-6">
+                        <ul class="space-y-4">
+                            <li class="border-b border-white/10 pb-4">
+                                <h3 class="font-semibold text-white">ACPC Beginner Guide</h3>
+                                <p class="text-xs text-gray-400 mt-1">Category: Guide</p>
+                            </li>
+                            <li class="border-b border-white/10 pb-4">
+                                <h3 class="font-semibold text-white">Graph Theory Fundamentals</h3>
+                                <p class="text-xs text-gray-400 mt-1">Category: DSA</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="p-6 bg-black border-t border-gray-700 text-center text-sm text-gray-500">
+        © 2025 Amity Competitive Programming Club
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../scripts/app.js"></script>
+</body>
+
+</html>
