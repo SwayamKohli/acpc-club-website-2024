@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ACPC - Leaderboard</title>
+    <script src="https://cdn.tailwindcss.com "></script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(to right, #38BDF8, #A855F7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-white">
+
+    <!-- Header -->
+    <header class="p-6 bg-black border-b border-gray-700 text-center">
+        <h1 class="text-3xl font-bold gradient-text">Amity Competitive Programming Club</h1>
+        <nav class="mt-4 space-x-6">
+            <a href="../index.html" class="hover:text-blue-400">Home</a>
+            <a href="about.html" class="hover:text-blue-400">About</a>
+            <a href="events.html" class="hover:text-blue-400">Events</a>
+            <a href="resources.html" class="hover:text-blue-400">Resources</a>
+            <a href="#" class="hover:text-blue-400">Blog</a>
+            <a href="/leaderboard.html" class="hover:text-blue-400">Leaderboard</a>
+            <a href="/dashboard.html" class="hover:text-blue-400">Dashboard</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-20 bg-gradient-to-br from-gray-900 via-blue-900/20 to-purple-900/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
+                ACPC <span class="gradient-text">Leaderboard</span>
+            </h1>
+            <p class="text-xl text-gray-300 max-w-4xl mx-auto">
+                Track member rankings based on contest performance and problem-solving excellence.
+            </p>
+        </div>
+    </section>
+
+    <!-- Leaderboard Table -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass border-white/10 overflow-hidden">
+                <table class="min-w-full table-auto">
+                    <thead class="bg-gray-800">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-sm font-semibold text-white">Rank</th>
+                            <th class="px-6 py-3 text-left text-sm font-semibold text-white">Member</th>
+                            <th class="px-6 py-3 text-left text-sm font-semibold text-white">Score</th>
+                            <th class="px-6 py-3 text-left text-sm font-semibold text-white">Contests</th>
+                            <th class="px-6 py-3 text-left text-sm font-semibold text-white">Performance</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-700">
+                        <tr class="hover:bg-gray-800/30">
+                            <td class="px-6 py-4 text-yellow-400 font-bold">1</td>
+                            <td class="px-6 py-4 text-white font-medium">Swayam Kohli</td>
+                            <td class="px-6 py-4 text-white">985</td>
+                            <td class="px-6 py-4 text-white">24</td>
+                            <td class="px-6 py-4">
+                                <div class="w-full bg-white/10 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-acpccyan to-acpcblue h-2 rounded-full w-[98.5%]">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-800/30">
+                            <td class="px-6 py-4 text-gray-300 font-bold">2</td>
+                            <td class="px-6 py-4 text-white font-medium">Atharv Gupta</td>
+                            <td class="px-6 py-4 text-white">960</td>
+                            <td class="px-6 py-4 text-white">23</td>
+                            <td class="px-6 py-4">
+                                <div class="w-full bg-white/10 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-acpccyan to-acpcblue h-2 rounded-full w-[96%]">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-gray-800/30">
+                            <td class="px-6 py-4 text-yellow-700 font-bold">3</td>
+                            <td class="px-6 py-4 text-white font-medium">Sneha Rawat</td>
+                            <td class="px-6 py-4 text-white">940</td>
+                            <td class="px-6 py-4 text-white">22</td>
+                            <td class="px-6 py-4">
+                                <div class="w-full bg-white/10 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-acpccyan to-acpcblue h-2 rounded-full w-[94%]">
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="p-6 bg-black border-t border-gray-700 text-center text-sm text-gray-500">
+        © 2025 Amity Competitive Programming Club
+    </footer>
+</body>
+
+</html>

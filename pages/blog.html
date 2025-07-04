@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ACPC - Blog</title>
+    <script src="https://cdn.tailwindcss.com "></script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(to right, #38BDF8, #A855F7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-white">
+
+    <!-- Header -->
+    <header class="p-6 bg-black border-b border-gray-700 text-center">
+        <h1 class="text-3xl font-bold gradient-text">Amity Competitive Programming Club</h1>
+        <nav class="mt-4 space-x-6">
+            <a href="../index.html" class="hover:text-blue-400">Home</a>
+            <a href="about.html" class="hover:text-blue-400">About</a>
+            <a href="events.html" class="hover:text-blue-400">Events</a>
+            <a href="resources.html" class="hover:text-blue-400">Resources</a>
+            <a href="#" class="hover:text-blue-400">Blog</a>
+            <a href="leaderboard.html" class="hover:text-blue-400">Leaderboard</a>
+            <a href="dashboard.html" class="hover:text-blue-400">Dashboard</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-20 bg-gradient-to-br from-gray-900 via-blue-900/20 to-purple-900/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span
+                class="inline-block px-4 py-1 mb-6 rounded-full bg-gradient-to-r from-acpcblue/20 to-acpcpurple/20 text-acpcblue border border-acpcblue/30">
+                Member Contributions
+            </span>
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
+                ACPC <span class="gradient-text">Blog</span>
+            </h1>
+            <p class="text-xl text-gray-300 max-w-4xl mx-auto">
+                Tutorials, contest analyses, and guides written by our club members.
+            </p>
+        </div>
+    </section>
+
+    <!-- Featured Post -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-white mb-6">
+                    Featured <span class="gradient-text">Post</span>
+                </h2>
+            </div>
+            <div
+                class="md:flex glass border-white/10 overflow-hidden hover:border-white/20 transition-all duration-300">
+                <div
+                    class="md:w-1/3 bg-gradient-to-br from-acpcblue/10 to-acpcpurple/10 p-8 flex items-center justify-center">
+                    <span class="text-acpccyan text-xl font-semibold">Featured</span>
+                </div>
+                <div class="md:w-2/3 p-6">
+                    <h3 class="text-2xl font-bold text-white mb-4">Codeforces Round #945 - Contest Analysis</h3>
+                    <p class="text-gray-400 text-sm mb-4">Swayam Kohli • April 8, 2025 • 7 min read</p>
+                    <p class="text-gray-300 mb-4">
+                        A detailed breakdown of problem-solving strategies used in Codeforces Round #945. Learn how to
+                        approach complex problems efficiently.
+                    </p>
+                    <a href="#" class="text-acpcblue hover:underline">Read More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Posts -->
+    <section class="py-20 bg-gradient-to-b from-transparent to-black/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                    Latest <span class="gradient-text">Posts</span>
+                </h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Post 1 -->
+                <div class="glass border-white/10 hover:border-white/20 transition-all duration-300">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Mastering Segment Trees: A Beginner's Guide</h3>
+                        <p class="text-gray-400 text-sm mb-4">Atharv Gupta • April 3, 2025 • 10 min read</p>
+                        <p class="text-gray-300 text-sm">
+                            Segment trees are essential for solving range query problems. This guide walks you through
+                            building and applying them effectively.
+                        </p>
+                        <a href="#" class="text-acpcblue text-sm hover:underline mt-2 inline-block">Read More →</a>
+                    </div>
+                </div>
+                <!-- Post 2 -->
+                <div class="glass border-white/10 hover:border-white/20 transition-all duration-300">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">How to Prepare for ACM ICPC</h3>
+                        <p class="text-gray-400 text-sm mb-4">Sneha Rawat • March 28, 2025 • 8 min read</p>
+                        <p class="text-gray-300 text-sm">
+                            Tips and strategies from top performers on preparing for one of the most prestigious
+                            competitive programming contests.
+                        </p>
+                        <a href="#" class="text-acpcblue text-sm hover:underline mt-2 inline-block">Read More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="p-6 bg-black border-t border-gray-700 text-center text-sm text-gray-500">
+        © 2025 Amity Competitive Programming Club
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ACPC - Events</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com "></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        acpcblue: '#38BDF8',
+                        acpccyan: '#06B6D4',
+                        acpcpurple: '#A855F7',
+                        acpcgreen: '#48BB78',
+                        acpcyellow: '#FBBF24'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(to right, #38BDF8, #A855F7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-white">
+
+    <!-- Header -->
+    <header class="p-6 bg-black border-b border-gray-700 text-center">
+        <h1 class="text-3xl font-bold gradient-text">Amity Competitive Programming Club</h1>
+        <nav class="mt-4 space-x-6">
+            <a href="../index.html" class="hover:text-blue-400">Home</a>
+            <a href="#" class="hover:text-blue-400">About</a>
+            <a href="events.html" class="hover:text-blue-400">Events</a>
+            <a href="resources.html" class="hover:text-blue-400">Resources</a>
+            <a href="blog.html" class="hover:text-blue-400">Blog</a>
+            <a href="leaderboard.html" class="hover:text-blue-400">Leaderboard</a>
+            <a href="dashboard.html" class="hover:text-blue-400">Dashboard</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-20 bg-gradient-to-br from-gray-900 via-blue-900/20 to-purple-900/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span
+                class="inline-block px-4 py-1 mb-6 rounded-full bg-gradient-to-r from-acpcblue/20 to-acpcpurple/20 text-acpcblue border border-acpcblue/30">
+                Upcoming
+            </span>
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
+                ACPC <span class="gradient-text">Events</span>
+            </h1>
+            <p class="text-xl text-gray-300 max-w-4xl mx-auto">
+                Join our contests, workshops, and hackathons to sharpen your coding skills.
+            </p>
+        </div>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                    Upcoming <span class="gradient-text">Events</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Here are some upcoming events you can join!
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
+                <!-- Event Card 1 -->
+                <div class="glass border-white/10 hover:border-white/20 transition-all duration-300">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Weekly Coding Contest #3</h3>
+                        <p class="text-gray-400 text-sm mb-4">April 10, 2025 | 6:00 PM</p>
+                        <p class="text-gray-300 text-sm mb-4">
+                            A weekly contest to test your coding skills in algorithms and data structures.
+                        </p>
+                        <button
+                            class="w-full mt-4 py-2 px-4 bg-gradient-to-r from-acpcblue to-acpcpurple hover:from-acpcblue/90 hover:to-acpcpurple/90 rounded-md text-white transition-all">
+                            Register Now
+                        </button>
+                    </div>
+                </div>
+                <!-- Event Card 2 -->
+                <div class="glass border-white/10 hover:border-white/20 transition-all duration-300">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Competitive Programming Workshop</h3>
+                        <p class="text-gray-400 text-sm mb-4">April 15, 2025 | 10:00 AM</p>
+                        <p class="text-gray-300 text-sm mb-4">
+                            Learn advanced techniques in competitive programming from top performers.
+                        </p>
+                        <button
+                            class="w-full mt-4 py-2 px-4 bg-gradient-to-r from-acpcblue to-acpcpurple hover:from-acpcblue/90 hover:to-acpcpurple/90 rounded-md text-white transition-all">
+                            Register Now
+                        </button>
+                    </div>
+                </div>
+                <!-- Event Card 3 -->
+                <div class="glass border-white/10 hover:border-white/20 transition-all duration-300">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2">ACPC Hackathon 2025</h3>
+                        <p class="text-gray-400 text-sm mb-4">April 20, 2025 | 9:00 AM</p>
+                        <p class="text-gray-300 text-sm mb-4">
+                            Join us for a 24-hour hackathon where innovation meets code.
+                        </p>
+                        <button
+                            class="w-full mt-4 py-2 px-4 bg-gradient-to-r from-acpcblue to-acpcpurple hover:from-acpcblue/90 hover:to-acpcpurple/90 rounded-md text-white transition-all">
+                            Register Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Past Events -->
+    <section class="py-20 bg-gradient-to-b from-transparent to-black/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                    Past <span class="gradient-text">Events</span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Take a look at what we've done so far.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Past Event 1 -->
+                <div class="glass border-white/10 p-6">
+                    <h3 class="text-xl font-bold text-white mb-2">Weekly Coding Contest #2</h3>
+                    <p class="text-gray-400 text-sm mb-4">April 3, 2025 | 6:00 PM</p>
+                    <p class="text-gray-300 text-sm">
+                        Weekly contest covering dynamic programming and greedy algorithms.
+                    </p>
+                </div>
+                <!-- Past Event 2 -->
+                <div class="glass border-white/10 p-6">
+                    <h3 class="text-xl font-bold text-white mb-2">Introduction to Graph Algorithms</h3>
+                    <p class="text-gray-400 text-sm mb-4">March 28, 2025 | 11:00 AM</p>
+                    <p class="text-gray-300 text-sm">
+                        Workshop on BFS, DFS, Dijkstra and MSTs by senior ACPC members.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="p-6 bg-black border-t border-gray-700 text-center text-sm text-gray-500">
+        © 2025 Amity Competitive Programming Club
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../scripts/app.js"></script>
+</body>
+
+</html>
