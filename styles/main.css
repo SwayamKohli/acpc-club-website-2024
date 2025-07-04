@@ -1,0 +1,17 @@
+ /* Sample Reset */
+ * {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+ }
+
+ body {
+     font-family: 'Segoe UI', sans-serif;
+     line-height: 1.6;
+ }
+
+ .gradient-text {
+     background: linear-gradient(to right, #38BDF8, #A855F7);
+     -webkit-background-clip: text;
+     -webkit-text-fill-color: transparent;
+ }
