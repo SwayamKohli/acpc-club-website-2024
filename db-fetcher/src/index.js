@@ -1,94 +1,121 @@
-/**
- * Welcome to Cloudflare Workers! This is your first worker.
- *
- * - Run `npm run dev` in your terminal to start a development server
- * - Open a browser tab at http://localhost:8787/ to see your worker in action
- * - Run `npm run deploy` to publish your worker
- *
- * Learn more at https://developers.cloudflare.com/workers/
- */
-
 export default {
 	async fetch(request, env) {
 		const url = new URL(request.url);
 
-		// Helper function to call Supabase securely
-		async function querySupabase(endpoint) {
+		// CORS Preflight Handler
+		if (request.method === "OPTIONS") {
+			return new Response(null, {
+				headers: {
+					"Access-Control-Allow-Origin": "*",
+					"Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+					"Access-Control-Allow-Headers": "Content-Type, Authorization",
+					"Access-Control-Max-Age": "86400"
+				}
+			});
+		}
+
+		// Helper Function to Call Supabase Securely
+		async function querySupabase(endpoint, body = null, method = "GET") {
 			const SUPABASE_URL = "https://yqcfbkrqscagaiecqbbg.supabase.co";
 			const SUPABASE_ANON_KEY = env.SUPABASE_ANON_KEY;
 
-			const supabaseEndpoint = `${SUPABASE_URL}/rest/v1${endpoint}`;
+			const headers = {
+				apiKey: SUPABASE_ANON_KEY,
+				"Content-Type": "application/json"
+			};
 
-			console.log("Fetching from:", supabaseEndpoint); // Log Supabase URL
-			console.log("Headers:", {
-				apiKey: SUPABASE_ANON_KEY ? "REDACTED" : "MISSING",
-				Authorization: SUPABASE_ANON_KEY ? "Bearer REDACTED" : "MISSING"
-			});
+			let authEndpoint;
+			if (endpoint === "/login") {
+				authEndpoint = "/auth/v1/token?grant_type=password";
+			} else if (endpoint === "/signup") {
+				authEndpoint = "/auth/v1/signup";
+			} else {
+				authEndpoint = `/auth/v1${endpoint}`;
+			}
 
-			const response = await fetch(supabaseEndpoint, {
-				headers: {
-					apiKey: SUPABASE_ANON_KEY,
-					Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-					"Content-Type": "application/json"
-				}
+			const fullUrl = `${SUPABASE_URL}${authEndpoint}`;
+
+			const response = await fetch(fullUrl, {
+				method,
+				headers,
+				body: body ? JSON.stringify(body) : null
 			});
 
 			if (!response.ok) {
-				const text = await response.text();
-				console.error("Supabase Response Not OK:", response.status, text);
-				throw new Error(`Supabase returned ${response.status}: ${text}`);
+				const errorText = await response.text();
+				console.error("Supabase raw error:", errorText);
+				throw new Error(errorText || `Supabase returned ${response.status}`);
 			}
 
 			return await response.json();
 		}
 
-		// API Routes
-		if (url.pathname === "/api/events") {
+		// Handle /auth routes
+		if (url.pathname.startsWith("/auth")) {
+			const endpoint = url.pathname.replace("/auth", "");
+			let body = null;
+
 			try {
-				const events = await querySupabase("/events");
-				return new Response(JSON.stringify(events), {
+				body = await request.json();
+			} catch (e) {
+				return new Response(JSON.stringify({ error: "Invalid JSON" }), {
+					status: 400,
+					headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
+				});
+			}
+
+			try {
+				const result = await querySupabase(endpoint, body, request.method);
+				return new Response(JSON.stringify(result), {
 					headers: {
 						"Content-Type": "application/json",
 						"Access-Control-Allow-Origin": "*"
 					}
 				});
 			} catch (e) {
-				console.error("Worker Error:", e.message);
-				return new Response(JSON.stringify({ error: "Failed to fetch events", details: e.message }), {
+				console.error("Worker Auth Error:", e.message);
+				return new Response(JSON.stringify({ error: "Authentication failed", details: e.message }), {
 					status: 500,
-					headers: { "Content-Type": "application/json" }
+					headers: {
+						"Content-Type": "application/json",
+						"Access-Control-Allow-Origin": "*"
+					}
 				});
 			}
 		}
 
-		if (url.pathname === "/api/resources") {
-			try {
-				const resources = await querySupabase("/resources");
-				return new Response(JSON.stringify(resources), {
-					headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
-				});
-			} catch (e) {
-				return new Response(JSON.stringify({ error: "Failed to fetch resources" }), {
-					status: 500,
-					headers: { "Content-Type": "application/json" }
-				});
-			}
+		// Handle /api routes 
+
+		if (url.pathname.startsWith("/api")) {
+			const token = request.headers.get("Authorization")?.replace("Bearer ", "") || "";
+			const supabaseHeaders = {
+				apiKey: env.SUPABASE_ANON_KEY,
+				Authorization: `Bearer ${token || env.SUPABASE_ANON_KEY}`
+			};
+
+			const supabaseUrl = `${url.pathname.replace("/api", "/rest/v1")}${url.search}`;
+			const supabaseResponse = await fetch(`https://yqcfbkrqscagaiecqbbg.supabase.co${supabaseUrl}`, {
+				method: request.method,
+				headers: {
+					...supabaseHeaders,
+					"Content-Type": "application/json"
+				},
+				body: request.body
+			});
+
+			return new Response(await supabaseResponse.text(), {
+				headers: {
+					"Content-Type": "application/json",
+					"Access-Control-Allow-Origin": "*"
+				}
+			});
 		}
 
-		if (url.pathname === "/api/leaderboard") {
-			try {
-				const leaderboard = await querySupabase("/leaderboard?select=*,users(*)");
-				return new Response(JSON.stringify(leaderboard), {
-					headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
-				});
-			} catch (e) {
-				return new Response(JSON.stringify({ error: "Failed to fetch leaderboard" }), {
-					status: 500,
-					headers: { "Content-Type": "application/json" }
-				});
+		return new Response("Not Found", {
+			status: 404,
+			headers: {
+				"Access-Control-Allow-Origin": "*"
 			}
-		}
-
-		return new Response("Not Found", { status: 404 });
+		});
 	}
 };

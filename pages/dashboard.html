@@ -239,4 +239,18 @@
     <script src="../scripts/app.js"></script>
 </body>
 
+<script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const token = localStorage.getItem("acpc_token");
+        const user = localStorage.getItem("acpc_user");
+
+        if (!token || !user) {
+            alert("Please log in first.");
+            window.location.href = "login.html";
+            return;
+        }
+        console.log("User:", JSON.parse(user));
+    });
+</script>
+
 </html>
