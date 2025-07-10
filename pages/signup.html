@@ -86,8 +86,16 @@
                 const data = await res.json();
 
                 if (!res.ok) {
-                    throw new Error(data.error || "Signup failed");
+                    let errorMessage = "Signup failed.";
+                    if (data.details.includes("email is already registered")) {
+                        errorMessage = "This email is already registered.";
+                    } else if (data.details.includes("password too weak")) {
+                        errorMessage = "Password too weak. Please choose a stronger one.";
+                    }
+
+                    throw new Error(errorMessage);
                 }
+
 
                 localStorage.setItem("acpc_token", data.access_token);
                 localStorage.setItem("acpc_user", JSON.stringify(data.user));
