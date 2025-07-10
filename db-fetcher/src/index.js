@@ -83,9 +83,46 @@ export default {
 				});
 			}
 		}
+		// Fetch ACPC members data
+		if (url.pathname === "/api/members") {
+			try {
+				const SUPABASE_URL = "https://yqcfbkrqscagaiecqbbg.supabase.co";
+				const SUPABASE_ANON_KEY = env.SUPABASE_ANON_KEY;
+				const supabaseEndpoint = `${SUPABASE_URL}/rest/v1/members`;
 
-		// Handle /api routes 
+				const response = await fetch(supabaseEndpoint, {
+					method: "GET",
+					headers: {
+						apiKey: SUPABASE_ANON_KEY,
+						Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+						"Content-Type": "application/json"
+					}
+				});
 
+				if (!response.ok) {
+					const errorText = await response.text();
+					console.error("Supabase Response Not OK:", response.status, errorText);
+					throw new Error(`Supabase returned ${response.status}: ${errorText}`);
+				}
+
+				const members = await response.json();
+
+				return new Response(JSON.stringify(members), {
+					headers: {
+						"Content-Type": "application/json",
+						"Access-Control-Allow-Origin": "*"
+					}
+				});
+			} catch (e) {
+				console.error("Worker Error:", e.message);
+				return new Response(JSON.stringify({ error: "Failed to fetch members", details: e.message }), {
+					status: 500,
+					headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
+				});
+			}
+		}
+
+		// Handle /api routes
 		if (url.pathname.startsWith("/api")) {
 			const token = request.headers.get("Authorization")?.replace("Bearer ", "") || "";
 			const supabaseHeaders = {

@@ -5,8 +5,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>About ACPC</title>
+
     <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com "></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Theme Colors -->
     <script>
         tailwind.config = {
             theme: {
@@ -15,290 +18,435 @@
                         acpcblue: '#38BDF8',
                         acpccyan: '#06B6D4',
                         acpcpurple: '#A855F7',
-                        acpcgreen: '#48BB78',
-                        acpcyellow: '#FBBF24'
+                        acpcgreen: '#10B981',
+                        acpcyellow: '#F59E0B'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'pulse-slow': 'pulse 3s ease-in-out infinite',
+                        'bounce-slow': 'bounce 2s ease-in-out infinite'
                     }
                 }
             }
         }
     </script>
+
     <style>
         .gradient-text {
-            background: linear-gradient(to right, #38BDF8, #A855F7);
+            background: linear-gradient(135deg, #38BDF8, #A855F7);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .glass {
             background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        .glass-hover {
+            transition: all 0.4s ease;
+        }
+
+        .glass-hover:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(56, 189, 248, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px 0 rgba(56, 189, 248, 0.2);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #38BDF8, #A855F7);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .section-appear {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .section-appear.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .member-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .member-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.1), transparent);
+            transition: left 0.8s ease;
+        }
+
+        .member-card:hover::before {
+            left: 100%;
+        }
+
+        .member-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 20px 40px rgba(56, 189, 248, 0.15);
+        }
+
+        .mission-vision-card {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.05), rgba(168, 85, 247, 0.05));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-vision-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #38BDF8, #A855F7);
+        }
+
+        .faculty-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(245, 158, 11, 0.05));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .faculty-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #10B981, #F59E0B);
+        }
+
+        .timeline-section {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.05), rgba(168, 85, 247, 0.05));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .timeline-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #06B6D4, #A855F7);
+        }
+
+        .icon-container {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.2));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stagger-animation {
+            animation-delay: calc(var(--i) * 0.1s);
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 30px rgba(56, 189, 248, 0.6);
+            }
+        }
+
+        .code-pattern {
+            background-image:
+                radial-gradient(circle at 25% 25%, rgba(56, 189, 248, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
         }
     </style>
 </head>
 
-<body class="bg-gray-900 text-white">
+<body class="bg-gray-900 text-white overflow-x-hidden">
+    <!-- Animated Background Elements -->
+    <div class="fixed inset-0 pointer-events-none">
+        <div class="absolute top-10 left-10 w-2 h-2 bg-acpcblue rounded-full floating-element opacity-60"></div>
+        <div class="absolute top-32 right-20 w-1 h-1 bg-acpcpurple rounded-full floating-element opacity-40"
+            style="animation-delay: 1s;"></div>
+        <div class="absolute bottom-20 left-1/4 w-1.5 h-1.5 bg-acpccyan rounded-full floating-element opacity-50"
+            style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-32 right-1/3 w-1 h-1 bg-acpcblue rounded-full floating-element opacity-30"
+            style="animation-delay: 3s;"></div>
+    </div>
 
     <!-- Header -->
-    <header class="p-6 bg-black border-b border-gray-700 text-center">
-        <h1 class="text-3xl font-bold gradient-text">Amity Competitive Programming Club</h1>
-        <nav class="mt-4 space-x-6">
-            <a href="../index.html" class="hover:text-blue-400">Home</a>
-            <a href="#" class="hover:text-blue-400">About</a>
-            <a href="events.html" class="hover:text-blue-400">Events</a>
-            <a href="resources.html" class="hover:text-blue-400">Resources</a>
-            <a href="blog.html" class="hover:text-blue-400">Blog</a>
-            <a href="leaderboard.html" class="hover:text-blue-400">Leaderboard</a>
-            <a href="dashboard.html" class="hover:text-blue-400">Dashboard</a>
-        </nav>
+    <header class="relative p-6 bg-black/80 backdrop-blur-md border-b border-gray-700/50 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center">
+                <h1 class="text-4xl font-bold gradient-text mb-4">
+                    Amity Competitive Programming Club
+                </h1>
+                <nav class="flex flex-wrap justify-center gap-8">
+                    <a href="../index.html" class="nav-link hover:text-acpcblue">Home</a>
+                    <a href="#" class="nav-link hover:text-acpcblue">About</a>
+                    <a href="../pages/events.html" class="nav-link hover:text-acpcblue">Events</a>
+                    <a href="../pages/resources.html" class="nav-link hover:text-acpcblue">Resources</a>
+                    <a href="../pages/blog.html" class="nav-link hover:text-acpcblue">Blog</a>
+                    <a href="../pages/leaderboard.html" class="nav-link hover:text-acpcblue">Leaderboard</a>
+                    <div id="auth-button" class="ml-4">
+                        <!-- Login / Logout Button Will Be Injected Here -->
+                    </div>
+                </nav>
+            </div>
+        </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="py-20 bg-gradient-to-br from-gray-900 via-blue-900/20 to-purple-900/20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span
-                class="inline-block px-4 py-1 mb-6 rounded-full bg-gradient-to-r from-acpcblue/20 to-acpcpurple/20 text-acpcblue border border-acpcblue/30">
-                About ACPC
-            </span>
-            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
+    <section class="relative py-32 hero-gradient code-pattern overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="mb-8">
+                <span
+                    class="inline-block px-6 py-2 rounded-full bg-gradient-to-r from-acpcblue/20 to-acpcpurple/20 text-acpcblue border border-acpcblue/30 text-sm font-semibold tracking-wide">
+                    About ACPC
+                </span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
                 About <span class="gradient-text">Our Club</span>
             </h1>
-            <p class="text-xl text-gray-300 max-w-4xl mx-auto">
+            <p class="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
                 The Amity Competitive Programming Club (ACPC) is a student-driven community dedicated to fostering
                 excellence in algorithmic problem-solving and competitive programming.
             </p>
         </div>
-    </section>
 
-    <!-- Mission & Vision -->
-    <section class="py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                <!-- Mission -->
-                <div class="glass border-white/10 p-8 rounded-lg">
-                    <h2 class="text-2xl font-bold text-white mb-4">Our Mission</h2>
-                    <p class="text-gray-300 text-lg leading-relaxed">
-                        To create a vibrant ecosystem where students can develop their algorithmic thinking,
-                        problem-solving skills, and competitive programming abilities. We aim to bridge the
-                        gap between academic learning and industry requirements through practical exposure
-                        and hands-on experience.
-                    </p>
-                </div>
-                <!-- Vision -->
-                <div class="glass border-white/10 p-8 rounded-lg">
-                    <h2 class="text-2xl font-bold text-white mb-4">Our Vision</h2>
-                    <p class="text-gray-300 text-lg leading-relaxed">
-                        To become the leading competitive programming community in India, producing world-class
-                        programmers who excel in international competitions and contribute significantly to the
-                        technology industry. We envision a future where our alumni are recognized globally for their
-                        technical excellence.
-                    </p>
-                </div>
-            </div>
+        <!-- Floating Code Elements -->
+        <div class="absolute top-20 left-10 text-acpcblue/30 text-sm font-mono floating-element">
+            class ACPC { innovate(); }
+        </div>
+        <div class="absolute bottom-20 right-10 text-acpcpurple/30 text-sm font-mono floating-element"
+            style="animation-delay: 1s;">
+            community.build();
+        </div>
+        <div class="absolute top-1/2 left-5 text-acpccyan/30 text-sm font-mono floating-element"
+            style="animation-delay: 2s;">
+            excellence.achieve();
         </div>
     </section>
 
-    <!-- Objectives -->
-    <section class="py-20 bg-gradient-to-b from-transparent to-black/30">
+    <!-- Mission & Vision -->
+    <section class="py-20 bg-gradient-to-b from-transparent to-black/30 section-appear">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
-                    Our <span class="gradient-text">Objectives</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
+                    Our <span class="gradient-text">Purpose</span>
                 </h2>
-                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
-                    What we aim to achieve through our initiatives and programs
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    Driving innovation through code and fostering a culture of continuous learning
                 </p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- Objective 1 -->
-                <div
-                    class="glass border-white/10 hover:border-white/20 transition-all duration-300 group hover:scale-105 cursor-default">
-                    <div class="text-center p-6">
-                        <div
-                            class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-acpcblue/20 to-acpcpurple/40 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                stroke="currentColor" class="w-8 h-8 text-acpcblue">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3v12" />
-                            </svg>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Mission -->
+                <div class="mission-vision-card glass-hover p-8 rounded-2xl relative overflow-hidden">
+                    <div class="relative z-10">
+                        <div class="flex items-center mb-6">
+                            <div
+                                class="icon-container w-16 h-16 rounded-full bg-indigo-600 flex items-center justify-center mr-4">
+                                <!-- Compass Icon from Heroicons -->
+                                <svg class="w-8 h-8 text-white" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 2a10 10 0 110 20 10 10 0 010-20zm2.12 2.12L9 9l-1.12 5.12L15 15l1.12-5.12L12 4.12z" />
+                                </svg>
+                            </div>
+                            <h2 class="text-2xl font-bold text-white">Our Mission</h2>
                         </div>
-                        <h3 class="text-white text-xl mb-2">Skill Development</h3>
-                        <p class="text-gray-300">
-                            Enhance problem-solving abilities and algorithmic thinking through regular practice and
-                            contests.
+
+                        <p class="text-gray-300 text-lg leading-relaxed">
+                            To create a vibrant ecosystem where students can develop their algorithmic thinking,
+                            problem-solving skills, and competitive programming abilities. We aim to bridge the gap
+                            between
+                            academic learning and industry requirements through practical exposure and hands-on
+                            experience.
                         </p>
                     </div>
                 </div>
-                <!-- Objective 2 -->
-                <div
-                    class="glass border-white/10 hover:border-white/20 transition-all duration-300 group hover:scale-105 cursor-default">
-                    <div class="text-center p-6">
-                        <div
-                            class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-acpcblue/20 to-acpcpurple/40 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                stroke="currentColor" class="w-8 h-8 text-acpcblue">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 11 15.75a5.997 5.997 0 0 1 4.743-2.24l.57-5.21m5.574 5.21H12.5m1.007-5.21v5.21m-6.5 0h1.5m1.5 0h1.5m-6.5 0h1.5" />
-                            </svg>
+
+                <!-- Vision -->
+                <div class="mission-vision-card glass-hover p-8 rounded-2xl relative overflow-hidden">
+                    <div class="relative z-10">
+                        <div class="flex items-center mb-6">
+                            <div
+                                class="icon-container w-16 h-16 rounded-full bg-indigo-600 flex items-center justify-center mr-4">
+                                <!-- Rocket Icon -->
+                                <svg class="w-8 h-8 text-white" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2C7.03 2 3 6.03 3 11c0 1.97.8 3.75 2.1 5.05L2 22l5.95-3.1A8.963 8.963 0 0 0 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm1 13h-2v-2h2v2zm0-4h-2V7h2v4z" />
+                                </svg>
+                            </div>
+                            <h2 class="text-2xl font-bold text-white">Our Vision</h2>
                         </div>
-                        <h3 class="text-white text-xl mb-2">Community Building</h3>
-                        <p class="text-gray-300">
-                            Foster a collaborative environment where students can learn from each other and grow
-                            together.
+                        <p class="text-gray-300 text-lg leading-relaxed">
+                            To become the leading competitive programming community in India, producing world-class
+                            programmers who excel in international competitions and contribute significantly to the
+                            technology industry.
                         </p>
                     </div>
                 </div>
-                <!-- Objective 3 -->
-                <div
-                    class="glass border-white/10 hover:border-white/20 transition-all duration-300 group hover:scale-105 cursor-default">
-                    <div class="text-center p-6">
-                        <div
-                            class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-acpcblue/20 to-acpcpurple/40 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                stroke="currentColor" class="w-8 h-8 text-acpcblue">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3v12" />
-                            </svg>
-                        </div>
-                        <h3 class="text-white text-xl mb-2">Industry Readiness</h3>
-                        <p class="text-gray-300">
-                            Prepare students for technical interviews and challenges in the software industry.
-                        </p>
-                    </div>
-                </div>
-                <!-- Objective 4 -->
-                <div
-                    class="glass border-white/10 hover:border-white/20 transition-all duration-300 group hover:scale-105 cursor-default">
-                    <div class="text-center p-6">
-                        <div
-                            class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-acpcblue/20 to-acpcpurple/40 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                stroke="currentColor" class="w-8 h-8 text-acpcblue">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 3.992a.563.563 0 0 0 .475.288l4.5 1.002a.562.562 0 0 1 .32.968l-2.125 3.992a.563.563 0 0 0-.184.503v4.49a.562.562 0 0 1-.32.493l-4.5 1.002a.563.563 0 0 0-.475.288L9.5 17.48a.562.562 0 0 1-1.04 0l-2.125-3.992a.563.563 0 0 0-.475-.288L3.25 12.002a.563.563 0 0 1-.32-.968l2.125-3.992a.563.563 0 0 0 .184-.503V3.993a.562.562 0 0 1 .32-.493l4.5-1.002a.563.563 0 0 0 .475-.288L11.48 3.5Z" />
-                            </svg>
-                        </div>
-                        <h3 class="text-white text-xl mb-2">Excellence Recognition</h3>
-                        <p class="text-gray-300">
-                            Provide platforms for students to showcase their skills and achieve recognition in
-                            competitions.
-                        </p>
-                    </div>
-                </div>
+
             </div>
         </div>
     </section>
 
     <!-- Team Members -->
-    <section class="py-20">
+    <section class="py-20 section-appear">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
                     Meet Our <span class="gradient-text">Team</span>
                 </h2>
                 <p class="text-xl text-gray-300 max-w-3xl mx-auto">
-                    The passionate individuals driving ACPC's mission forward
+                    The passionate individuals driving ACPC's mission forward through innovation and dedication
                 </p>
             </div>
+
             <!-- Team Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
-                <!-- Member 1 -->
-                <div
-                    class="glass border-white/10 hover:border-white/20 transition-all duration-300 group hover:scale-105">
-                    <div class="text-center p-6">
-                        <div
-                            class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-acpcblue/20 to-acpcpurple/40 flex items-center justify-center overflow-hidden">
-                            <img src="../assets/images/swayam.jpg" alt="Swayam Kohli" class="w-full h-full object-cover"
-                                onerror="this.src='../assets/placeholder.svg';" />
+            <div id="team-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <!-- Member cards will be injected here -->
+                <div class="col-span-full flex justify-center">
+                    <div class="glass p-8 rounded-2xl animate-pulse">
+                        <div class="flex items-center space-x-4">
+                            <div
+                                class="w-12 h-12 bg-gradient-to-r from-acpcblue to-acpcpurple rounded-full animate-bounce-slow">
+                            </div>
+                            <p class="text-gray-400">Loading amazing team members...</p>
                         </div>
-                        <h3 class="text-white text-lg font-semibold">Swayam Kohli</h3>
-                        <span
-                            class="inline-block mt-2 px-3 py-1 text-xs font-medium bg-gradient-to-r from-acpcpurple/20 to-acpccyan/20 text-acpccyan rounded-full">
-                            President
-                        </span>
-                        <p class="text-gray-400 text-sm mt-2">B.Tech IT 3rd Year</p>
-                    </div>
-                </div>
-                <!-- Member 2 -->
-                <div
-                    class="glass border-white/10 hover:border-white/20 transition-all duration-300 group hover:scale-105">
-                    <div class="text-center p-6">
-                        <div
-                            class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-acpcblue/20 to-acpcpurple/40 flex items-center justify-center overflow-hidden">
-                            <img src="../assets/images/sneha.jpg" alt="Sneha Rawat" class="w-full h-full object-cover"
-                                onerror="this.src='../assets/placeholder.svg';" />
-                        </div>
-                        <h3 class="text-white text-lg font-semibold">Sneha Rawat</h3>
-                        <span
-                            class="inline-block mt-2 px-3 py-1 text-xs font-medium bg-gradient-to-r from-acpcpurple/20 to-acpccyan/20 text-acpccyan rounded-full">
-                            Vice President (Female)
-                        </span>
-                        <p class="text-gray-400 text-sm mt-2">B.Tech IT 3rd Year</p>
-                    </div>
-                </div>
-                <!-- Member 3 -->
-                <div
-                    class="glass border-white/10 hover:border-white/20 transition-all duration-300 group hover:scale-105">
-                    <div class="text-center p-6">
-                        <div
-                            class="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-acpcblue/20 to-acpcpurple/40 flex items-center justify-center overflow-hidden">
-                            <img src="../assets/images/atharv.jpg" alt="Atharv Gupta" class="w-full h-full object-cover"
-                                onerror="this.src='../assets/placeholder.svg';" />
-                        </div>
-                        <h3 class="text-white text-lg font-semibold">Atharv Gupta</h3>
-                        <span
-                            class="inline-block mt-2 px-3 py-1 text-xs font-medium bg-gradient-to-r from-acpcpurple/20 to-acpccyan/20 text-acpccyan rounded-full">
-                            Vice President (Male)
-                        </span>
-                        <p class="text-gray-400 text-sm mt-2">B.Tech IT 3rd Year</p>
                     </div>
                 </div>
             </div>
-            <!-- Faculty Coordinators -->
-            <div class="text-center mb-12">
-                <h3 class="text-2xl md:text-3xl font-bold text-white mb-6">
+        </div>
+    </section>
+
+    <!-- Faculty Coordinators -->
+    <section class="py-20 bg-gradient-to-b from-transparent to-black/30 section-appear">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
                     Faculty <span class="gradient-text">Coordinators</span>
-                </h3>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Distinguished mentors guiding our technical initiatives and academic excellence
+                </p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <!-- Faculty 1 -->
-                <div class="glass border-white/10 p-6 rounded-lg">
-                    <div class="text-center">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                <!-- Faculty Card 1 -->
+                <div class="faculty-card glass-hover p-8 rounded-2xl text-center relative overflow-hidden">
+                    <div class="relative z-10">
                         <div
-                            class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-acpcgreen/20 to-acpcyellow/40 flex items-center justify-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                stroke="currentColor" class="w-10 h-10 text-acpcgreen">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.878 6H19.122C20.39 6 21.5 7.109 21.5 8.378V17.25a3.375 3.375 0 0 1-3.375 3.375H6.375A3.375 3.375 0 0 1 3 17.25V8.378C3 7.109 4.11 6 5.378 6Z" />
-                            </svg>
+                            class="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-acpcgreen/20 to-acpcyellow/40 flex items-center justify-center overflow-hidden pulse-glow">
+                            <img src="https://ui-avatars.com/api/?name=Seema+Rawat&background=random"
+                                alt="Dr. Seema Rawat" class="w-full h-full object-cover">
                         </div>
-                        <h3 class="text-white text-lg font-semibold">Dr. Seema Rawat</h3>
-                        <span
-                            class="inline-block mt-2 px-3 py-1 text-xs font-medium bg-gradient-to-r from-acpcgreen/20 to-acpcyellow/20 text-acpcyellow rounded-full">
-                            Professor & Chairperson
-                        </span>
-                        <p class="text-gray-300 text-sm italic mt-2">Specialization: Algorithms</p>
-                        <p class="text-gray-400 text-xs mt-1">Experience: 15+ years</p>
+                        <h3 class="text-white text-2xl font-bold mb-2">Dr. Seema Rawat</h3>
+                        <div class="flex items-center justify-center mb-4">
+                            <span
+                                class="inline-block px-4 py-2 text-sm font-medium bg-gradient-to-r from-acpcgreen/20 to-acpcyellow/20 text-acpcyellow rounded-full border border-acpcyellow/30">
+                                Professor & Chairperson
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-center space-x-4 text-gray-400 text-sm">
+                            <div class="flex items-center">
+                                <span class="w-2 h-2 bg-acpcgreen rounded-full mr-2"></span>
+                                Experience: 15+ years
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <!-- Faculty 2 -->
-                <div class="glass border-white/10 p-6 rounded-lg">
-                    <div class="text-center">
+
+                <!-- Faculty Card 2 -->
+                <div class="faculty-card glass-hover p-8 rounded-2xl text-center relative overflow-hidden">
+                    <div class="relative z-10">
                         <div
-                            class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-acpcgreen/20 to-acpcyellow/40 flex items-center justify-center">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                stroke="currentColor" class="w-10 h-10 text-acpcgreen">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM12 12.75a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM20.25 12.75a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM6.75 12.75a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM20.25 19.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM6.75 19.5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" />
-                            </svg>
+                            class="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-acpcgreen/20 to-acpcyellow/40 flex items-center justify-center overflow-hidden pulse-glow">
+                            <img src="https://ui-avatars.com/api/?name=Anuranjana&background=random"
+                                alt="Dr. Anuranjana" class="w-full h-full object-cover">
                         </div>
-                        <h3 class="text-white text-lg font-semibold">Dr. Anuranjana</h3>
-                        <span
-                            class="inline-block mt-2 px-3 py-1 text-xs font-medium bg-gradient-to-r from-acpcgreen/20 to-acpcyellow/20 text-acpcyellow rounded-full">
-                            Associate Professor
-                        </span>
-                        <p class="text-gray-300 text-sm italic mt-2">Specialization: Data Science</p>
-                        <p class="text-gray-400 text-xs mt-1">Experience: 12+ years</p>
+                        <h3 class="text-white text-2xl font-bold mb-2">Dr. Anuranjana</h3>
+                        <div class="flex items-center justify-center mb-4">
+                            <span
+                                class="inline-block px-4 py-2 text-sm font-medium bg-gradient-to-r from-acpcgreen/20 to-acpcyellow/20 text-acpcyellow rounded-full border border-acpcyellow/30">
+                                Associate Professor
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-center space-x-4 text-gray-400 text-sm">
+                            <div class="flex items-center">
+                                <span class="w-2 h-2 bg-acpcgreen rounded-full mr-2"></span>
+                                Experience: 12+ years
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -306,25 +454,197 @@
     </section>
 
     <!-- History Section -->
-    <section class="py-20 bg-gradient-to-t from-black/50 via-black/30 to-transparent">
+    <section class="py-20 section-appear">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="timeline-section p-12 rounded-2xl text-center relative overflow-hidden">
+                <div class="relative z-10">
+                    <div class="flex items-center justify-center mb-8">
+                        <div class="icon-container w-20 h-20 rounded-full flex items-center justify-center">
+                            <span class="text-3xl">📚</span>
+                        </div>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+                        Our <span class="gradient-text">Journey</span>
+                    </h2>
+                    <p class="text-xl text-gray-300 max-w-4xl mx-auto text-lg leading-relaxed mb-8">
+                        Founded in 2023 by a group of passionate students, ACPC has grown into a vibrant community of
+                        programmers dedicated to excelling in contests and preparing for global competitions.
+                    </p>
+                    <div class="flex justify-center items-center space-x-8 text-sm text-gray-400">
+                        <div class="flex items-center">
+                            <span class="w-3 h-3 bg-acpccyan rounded-full mr-2"></span>
+                            Founded: 2023
+                        </div>
+                        <div class="flex items-center">
+                            <span class="w-3 h-3 bg-acpcpurple rounded-full mr-2"></span>
+                            Growing Strong
+                        </div>
+                        <div class="flex items-center">
+                            <span class="w-3 h-3 bg-acpcblue rounded-full mr-2"></span>
+                            Future Ready
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-gradient-to-r from-acpcblue/10 to-acpcpurple/10 section-appear">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
-                Our <span class="gradient-text">History</span>
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
+                Ready to Join <span class="gradient-text">Our Community?</span>
             </h2>
-            <p class="text-gray-300 max-w-3xl mx-auto text-lg leading-relaxed">
-                Founded in 2023 by a group of passionate students, ACPC has grown into a vibrant community of
-                programmers dedicated to excelling in competitive programming and making a mark in the global arena.
+            <p class="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">
+                Become part of ACPC and embark on an exciting journey of competitive programming excellence
             </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button
+                    class="bg-gradient-to-r from-acpcblue to-acpcpurple hover:from-acpcblue/80 hover:to-acpcpurple/80 text-white px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:shadow-lg hover:scale-105">
+                    Join ACPC Today
+                </button>
+                <button class="glass px-8 py-4 rounded-full text-gray-300 hover:text-white font-semibold glass-hover">
+                    Explore Events
+                </button>
+            </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="p-6 bg-black border-t border-gray-700 text-center text-sm text-gray-500">
-        © 2025 Amity Competitive Programming Club
+    <footer class="p-8 bg-black border-t border-gray-700/50">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="mb-6">
+                <h3 class="text-2xl font-bold gradient-text mb-2">ACPC</h3>
+                <p class="text-gray-400">Empowering the next generation of programmers</p>
+            </div>
+            <div class="text-sm text-gray-500">
+                © 2025 Amity Competitive Programming Club. All rights reserved.
+            </div>
+        </div>
     </footer>
 
     <!-- Scripts -->
-    <script src="../scripts/app.js"></script>
+    <script>
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section-appear').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Check auth status
+        function isAuthenticated() {
+            return localStorage.getItem("acpc_token") !== null;
+        }
+
+        // Render auth button
+        function renderAuthButton() {
+            const container = document.getElementById("auth-button");
+            if (isAuthenticated()) {
+                container.innerHTML = `
+                    <button onclick="logout()" class="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 hover:shadow-lg">
+                        Logout
+                    </button>
+                `;
+            } else {
+                container.innerHTML = `
+                    <a href="../login.html" class="nav-link hover:text-acpcblue mr-4">Login</a>
+                    <a href="../signup.html" class="bg-gradient-to-r from-acpcblue to-acpcpurple hover:from-acpcblue/80 hover:to-acpcpurple/80 text-white px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 hover:shadow-lg">
+                        Sign Up
+                    </a>
+                `;
+            }
+        }
+
+        // Handle logout
+        function logout() {
+            localStorage.removeItem("acpc_token");
+            localStorage.removeItem("acpc_user");
+            alert("You've been logged out.");
+            window.location.reload();
+        }
+
+        // Fetch and render team members
+        async function loadTeamMembers() {
+            try {
+                const res = await fetch("https://db-fetcher.swayamtrial01.workers.dev/api/members");
+                const members = await res.json();
+                const container = document.getElementById("team-container");
+
+                container.innerHTML = ""; // Clear loading spinner
+
+                if (!members || members.length === 0) {
+                    container.innerHTML = `
+                        <div class="col-span-full text-center">
+                            <div class="glass p-8 rounded-2xl">
+                                <div class="text-6xl mb-4">👥</div>
+                                <p class="text-gray-400">No team members found.</p>
+                                <p class="text-gray-500 text-sm mt-2">Check back soon for our amazing team!</p>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                members.forEach((member, index) => {
+                    const card = document.createElement("div");
+                    card.className = "member-card rounded-2xl glass-hover stagger-animation";
+                    card.style.setProperty('--i', index);
+                    card.innerHTML = `
+                        <div class="text-center p-6 relative z-10">
+                            <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-acpcblue/20 to-acpcpurple/40 flex items-center justify-center overflow-hidden pulse-glow">
+                                <img src="${member.avatar_url}" alt="${member.full_name}" class="w-full h-full object-cover" onerror="this.src='../assets/placeholder.svg'">
+                            </div>
+                            <h3 class="text-white text-xl font-bold mb-2">${member.full_name}</h3>
+                            <span class="inline-block mt-2 px-4 py-1 text-sm font-medium bg-gradient-to-r from-acpcpurple/20 to-acpccyan/20 text-acpccyan rounded-full border border-acpccyan/30">
+                                ${member.role}
+                            </span>
+                            <div class="mt-4 space-y-2">
+                                <p class="text-gray-400 text-sm flex items-center justify-center">
+                                    <span class="w-2 h-2 bg-acpcblue rounded-full mr-2"></span>
+                                    ${member.batch}
+                                </p>
+                                <p class="text-gray-400 text-sm flex items-center justify-center">
+                                    <span class="w-2 h-2 bg-acpcpurple rounded-full mr-2"></span>
+                                    CP Experience: ${member.experience}
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+
+            } catch (err) {
+                console.error("Team Load Failed:", err.message);
+                document.getElementById("team-container").innerHTML = `
+                    <div class="col-span-full text-center">
+                        <div class="glass p-8 rounded-2xl">
+                            <div class="text-6xl mb-4">⚠️</div>
+                            <p class="text-red-400">Failed to load team members.</p>
+                            <p class="text-gray-500 text-sm mt-2">Please check your connection and try again.</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // On DOM Load
+        window.addEventListener("DOMContentLoaded", () => {
+            renderAuthButton();     // Show login/logout
+            loadTeamMembers();     // Load member list
+        });
+    </script>
 </body>
 
 </html>
