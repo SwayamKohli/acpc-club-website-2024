@@ -205,6 +205,51 @@ export default {
 			}
 		}
 
+		// Fetch Events
+		if (url.pathname === "/api/events") {
+			try {
+				const SUPABASE_URL = "https://yqcfbkrqscagaiecqbbg.supabase.co";
+				const SUPABASE_ANON_KEY = env.SUPABASE_ANON_KEY;
+
+				let endpoint = "/rest/v1/events";
+
+				if (url.search) {
+					endpoint += url.search;
+				} else {
+					endpoint += "?select=*";
+				}
+
+				const response = await fetch(`${SUPABASE_URL}${endpoint}`, {
+					headers: {
+						apiKey: SUPABASE_ANON_KEY,
+						Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+						"Content-Type": "application/json"
+					}
+				});
+
+				if (!response.ok) {
+					throw new Error(await response.text());
+				}
+
+				const data = await response.json();
+
+				return new Response(JSON.stringify(data), {
+					headers: {
+						"Content-Type": "application/json",
+						"Access-Control-Allow-Origin": "*"
+					}
+				});
+			} catch (e) {
+				return new Response(JSON.stringify({ error: "Failed to fetch events", details: e.message }), {
+					status: 500,
+					headers: {
+						"Content-Type": "application/json",
+						"Access-Control-Allow-Origin": "*"
+					}
+				});
+			}
+		}
+
 		// Fallback: Not Found
 		return new Response("Not Found", {
 			status: 404,
