@@ -19,26 +19,14 @@ export default {
 			const SUPABASE_URL = "https://yqcfbkrqscagaiecqbbg.supabase.co";
 			const SUPABASE_ANON_KEY = env.SUPABASE_ANON_KEY;
 
-			const headers = {
-				apiKey: SUPABASE_ANON_KEY,
-				"Content-Type": "application/json"
-			};
-
-			let authEndpoint;
-			if (endpoint === "/login") {
-				authEndpoint = "/auth/v1/token?grant_type=password";
-			} else if (endpoint === "/signup") {
-				authEndpoint = "/auth/v1/signup";
-			} else {
-				authEndpoint = `/auth/v1${endpoint}`;
-			}
-
-			const fullUrl = `${SUPABASE_URL}${authEndpoint}`;
-
-			const response = await fetch(fullUrl, {
+			const response = await fetch(`${SUPABASE_URL}/rest/v1${endpoint}`, {
 				method,
-				headers,
-				body: body ? JSON.stringify(body) : null
+				headers: {
+					apiKey: SUPABASE_ANON_KEY,
+					Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+					"Content-Type": "application/json"
+				},
+				...(body && { body: JSON.stringify(body) })
 			});
 
 			if (!response.ok) {
@@ -83,15 +71,14 @@ export default {
 				});
 			}
 		}
-		// Fetch ACPC members data
+
+		// Fetch Members
 		if (url.pathname === "/api/members") {
 			try {
 				const SUPABASE_URL = "https://yqcfbkrqscagaiecqbbg.supabase.co";
 				const SUPABASE_ANON_KEY = env.SUPABASE_ANON_KEY;
-				const supabaseEndpoint = `${SUPABASE_URL}/rest/v1/members`;
 
-				const response = await fetch(supabaseEndpoint, {
-					method: "GET",
+				const response = await fetch(`${SUPABASE_URL}/rest/v1/members`, {
 					headers: {
 						apiKey: SUPABASE_ANON_KEY,
 						Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
@@ -101,7 +88,6 @@ export default {
 
 				if (!response.ok) {
 					const errorText = await response.text();
-					console.error("Supabase Response Not OK:", response.status, errorText);
 					throw new Error(`Supabase returned ${response.status}: ${errorText}`);
 				}
 
@@ -117,37 +103,109 @@ export default {
 				console.error("Worker Error:", e.message);
 				return new Response(JSON.stringify({ error: "Failed to fetch members", details: e.message }), {
 					status: 500,
-					headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
+					headers: {
+						"Content-Type": "application/json",
+						"Access-Control-Allow-Origin": "*"
+					}
 				});
 			}
 		}
 
-		// Handle /api routes
-		if (url.pathname.startsWith("/api")) {
-			const token = request.headers.get("Authorization")?.replace("Bearer ", "") || "";
-			const supabaseHeaders = {
-				apiKey: env.SUPABASE_ANON_KEY,
-				Authorization: `Bearer ${token || env.SUPABASE_ANON_KEY}`
-			};
+		// Fetch Blogs
+		if (url.pathname === "/api/blogs") {
+			try {
+				const SUPABASE_URL = " https://yqcfbkrqscagaiecqbbg.supabase.co";
+				const SUPABASE_ANON_KEY = env.SUPABASE_ANON_KEY;
 
-			const supabaseUrl = `${url.pathname.replace("/api", "/rest/v1")}${url.search}`;
-			const supabaseResponse = await fetch(`https://yqcfbkrqscagaiecqbbg.supabase.co${supabaseUrl}`, {
-				method: request.method,
-				headers: {
-					...supabaseHeaders,
-					"Content-Type": "application/json"
-				},
-				body: request.body
-			});
+				let endpoint = "/rest/v1/blogs";
 
-			return new Response(await supabaseResponse.text(), {
-				headers: {
-					"Content-Type": "application/json",
-					"Access-Control-Allow-Origin": "*"
+
+				if (url.search) {
+					endpoint += url.search;
+				} else {
+					endpoint += "?select=*";
 				}
-			});
+
+				const response = await fetch(SUPABASE_URL + endpoint, {
+					headers: {
+						apiKey: SUPABASE_ANON_KEY,
+						Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+						"Content-Type": "application/json"
+					}
+				});
+
+				if (!response.ok) {
+					throw new Error(await response.text());
+				}
+
+				const data = await response.json();
+
+				return new Response(JSON.stringify(data), {
+					headers: {
+						"Content-Type": "application/json",
+						"Access-Control-Allow-Origin": "*"
+					}
+				});
+			} catch (e) {
+				return new Response(JSON.stringify({ error: "Failed to fetch blog", details: e.message }), {
+					status: 500,
+					headers: { "Content-Type": "application/json" }
+				});
+			}
 		}
 
+		// Newsletter Signup
+		if (url.pathname === "/newsletter" && request.method === "POST") {
+			const { email } = await request.json();
+
+			if (!email) {
+				return new Response(JSON.stringify({ error: "Email is required" }), {
+					status: 400,
+					headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
+				});
+			}
+
+			try {
+				const SUPABASE_URL = "https://yqcfbkrqscagaiecqbbg.supabase.co";
+				const SUPABASE_ANON_KEY = env.SUPABASE_ANON_KEY;
+
+				const response = await fetch(`${SUPABASE_URL}/rest/v1/subscribers`, {
+					method: "POST",
+					headers: {
+						apiKey: SUPABASE_ANON_KEY,
+						Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+						"Content-Type": "application/json"
+					},
+					body: JSON.stringify({
+						email,
+						subscribed_at: new Date().toISOString()
+					})
+				});
+
+				if (!response.ok) {
+					const errorText = await response.text();
+					throw new Error(errorText || "Subscription failed");
+				}
+
+				return new Response(JSON.stringify({ success: true, message: "Subscribed successfully!" }), {
+					headers: {
+						"Content-Type": "application/json",
+						"Access-Control-Allow-Origin": "*"
+					}
+				});
+
+			} catch (e) {
+				return new Response(JSON.stringify({ error: "Newsletter signup failed", details: e.message }), {
+					status: 500,
+					headers: {
+						"Content-Type": "application/json",
+						"Access-Control-Allow-Origin": "*"
+					}
+				});
+			}
+		}
+
+		// Fallback: Not Found
 		return new Response("Not Found", {
 			status: 404,
 			headers: {

@@ -5,7 +5,28 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ACPC - Blog</title>
+
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com "></script>
+
+    <!-- Custom Theme Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        acpcblue: '#38BDF8',
+                        acpccyan: '#06B6D4',
+                        acpcpurple: '#A855F7',
+                        acpcgreen: '#48BB78',
+                        acpcyellow: '#FBBF24'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Classes -->
     <style>
         .gradient-text {
             background: linear-gradient(to right, #38BDF8, #A855F7);
@@ -24,17 +45,23 @@
 <body class="bg-gray-900 text-white">
 
     <!-- Header -->
-    <header class="p-6 bg-black border-b border-gray-700 text-center">
-        <h1 class="text-3xl font-bold gradient-text">Amity Competitive Programming Club</h1>
-        <nav class="mt-4 space-x-6">
-            <a href="../index.html" class="hover:text-blue-400">Home</a>
-            <a href="about.html" class="hover:text-blue-400">About</a>
-            <a href="events.html" class="hover:text-blue-400">Events</a>
-            <a href="resources.html" class="hover:text-blue-400">Resources</a>
-            <a href="#" class="hover:text-blue-400">Blog</a>
-            <a href="leaderboard.html" class="hover:text-blue-400">Leaderboard</a>
-            <a href="dashboard.html" class="hover:text-blue-400">Dashboard</a>
-        </nav>
+    <header class="relative p-6 bg-black/80 backdrop-blur-md border-b border-gray-700/50 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center">
+                <h1 class="text-4xl font-bold gradient-text mb-4">Amity Competitive Programming Club</h1>
+                <nav class="flex flex-wrap justify-center gap-8">
+                    <a href="index.html" class="nav-link hover:text-acpcblue">Home</a>
+                    <a href="about.html" class="nav-link hover:text-acpcblue">About</a>
+                    <a href="events.html" class="nav-link hover:text-acpcblue">Events</a>
+                    <a href="resources.html" class="nav-link hover:text-acpcblue">Resources</a>
+                    <a href="#" class="nav-link hover:text-acpcblue">Blog</a>
+                    <a href="leaderboard.html" class="nav-link hover:text-acpcblue">Leaderboard</a>
+                    <div id="auth-button" class="ml-4">
+                        <!-- Login or Logout Button will be inserted here -->
+                    </div>
+                </nav>
+            </div>
+        </div>
     </header>
 
     <!-- Hero Section -->
@@ -61,20 +88,14 @@
                     Featured <span class="gradient-text">Post</span>
                 </h2>
             </div>
-            <div
+            <div id="featured-post"
                 class="md:flex glass border-white/10 overflow-hidden hover:border-white/20 transition-all duration-300">
                 <div
                     class="md:w-1/3 bg-gradient-to-br from-acpcblue/10 to-acpcpurple/10 p-8 flex items-center justify-center">
                     <span class="text-acpccyan text-xl font-semibold">Featured</span>
                 </div>
-                <div class="md:w-2/3 p-6">
-                    <h3 class="text-2xl font-bold text-white mb-4">Codeforces Round #945 - Contest Analysis</h3>
-                    <p class="text-gray-400 text-sm mb-4">Swayam Kohli • April 8, 2025 • 7 min read</p>
-                    <p class="text-gray-300 mb-4">
-                        A detailed breakdown of problem-solving strategies used in Codeforces Round #945. Learn how to
-                        approach complex problems efficiently.
-                    </p>
-                    <a href="#" class="text-acpcblue hover:underline">Read More →</a>
+                <div id="featured-content" class="md:w-2/3 p-6">
+                    <p class="text-gray-400">Loading featured post...</p>
                 </div>
             </div>
         </div>
@@ -88,32 +109,27 @@
                     Latest <span class="gradient-text">Posts</span>
                 </h2>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Post 1 -->
-                <div class="glass border-white/10 hover:border-white/20 transition-all duration-300">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-white mb-2">Mastering Segment Trees: A Beginner's Guide</h3>
-                        <p class="text-gray-400 text-sm mb-4">Atharv Gupta • April 3, 2025 • 10 min read</p>
-                        <p class="text-gray-300 text-sm">
-                            Segment trees are essential for solving range query problems. This guide walks you through
-                            building and applying them effectively.
-                        </p>
-                        <a href="#" class="text-acpcblue text-sm hover:underline mt-2 inline-block">Read More →</a>
-                    </div>
-                </div>
-                <!-- Post 2 -->
-                <div class="glass border-white/10 hover:border-white/20 transition-all duration-300">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-white mb-2">How to Prepare for ACM ICPC</h3>
-                        <p class="text-gray-400 text-sm mb-4">Sneha Rawat • March 28, 2025 • 8 min read</p>
-                        <p class="text-gray-300 text-sm">
-                            Tips and strategies from top performers on preparing for one of the most prestigious
-                            competitive programming contests.
-                        </p>
-                        <a href="#" class="text-acpcblue text-sm hover:underline mt-2 inline-block">Read More →</a>
-                    </div>
-                </div>
+            <div id="blog-container" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <p class="text-center text-gray-400">Loading blog posts...</p>
             </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-20 bg-gradient-to-t from-black/50 to-transparent">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-white mb-4">Stay Updated</h2>
+            <p class="text-gray-300 mb-6">Subscribe to our newsletter for contest updates, new blog posts, and CP tips.
+            </p>
+            <form id="newsletter-form" class="flex flex-col sm:flex-row gap-4 justify-center">
+                <input type="email" placeholder="Enter your email" required
+                    class="w-full sm:w-80 px-4 py-3 bg-gray-800 rounded-md outline-none focus:bg-gray-700">
+                <button type="submit"
+                    class="bg-gradient-to-r from-acpcblue to-acpcpurple hover:from-acpcblue/90 hover:to-acpcpurple/90 text-white px-6 py-3 rounded-md font-semibold transition-all">
+                    Subscribe
+                </button>
+            </form>
+            <p id="newsletter-status" class="mt-4 text-sm text-gray-400"></p>
         </div>
     </section>
 
@@ -121,6 +137,128 @@
     <footer class="p-6 bg-black border-t border-gray-700 text-center text-sm text-gray-500">
         © 2025 Amity Competitive Programming Club
     </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Auth status check
+        function isAuthenticated() {
+            return localStorage.getItem("acpc_token") !== null;
+        }
+
+        // Render login/logout button
+        function renderAuthButton() {
+            const container = document.getElementById("auth-button");
+            if (isAuthenticated()) {
+                container.innerHTML = `
+          <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-full transition-all">
+            Logout
+          </button>
+        `;
+            } else {
+                container.innerHTML = `
+          <a href="../login.html" class="hover:text-acpcblue mr-4">Login</a>
+          <a href="../signup.html" class="bg-gradient-to-r from-acpcblue to-acpcpurple hover:from-acpcblue/90 hover:to-acpcpurple/90 text-white px-6 py-2 rounded-full font-semibold transition-all duration-300 hover:shadow-lg">
+            Sign Up
+          </a>
+        `;
+            }
+        }
+
+        // Handle logout
+        function logout() {
+            localStorage.removeItem("acpc_token");
+            localStorage.removeItem("acpc_user");
+            alert("You've been logged out.");
+            window.location.reload();
+        }
+
+        // Load blogs from API
+        async function loadBlogs() {
+            try {
+                const res = await fetch("https://db-fetcher.swayamtrial01.workers.dev/api/blogs");
+                const blogs = await res.json();
+
+                const container = document.getElementById("blog-container");
+                const featured = document.getElementById("featured-content");
+
+                container.innerHTML = "";
+                featured.innerHTML = "";
+
+                if (!blogs || blogs.length === 0) {
+                    container.innerHTML = `
+            <p class="col-span-full text-center text-gray-400 py-8">No blog posts yet. Stay tuned!</p>
+          `;
+                    return;
+                }
+
+                // Show featured post
+                const featuredPost = blogs[0];
+                featured.innerHTML = `
+          <h3 class="text-2xl font-bold text-white mb-4">${featuredPost.title}</h3>
+          <p class="text-gray-400 text-sm mb-4">${featuredPost.author} • ${new Date(featuredPost.created_at).toLocaleDateString()} • ${featuredPost.read_time || "5 min read"}</p>
+          <p class="text-gray-300 mb-4">${featuredPost.summary || featuredPost.content.slice(0, 120)}...</p>
+          <a href="post.html?id=${featuredPost.id}" class="text-acpcblue hover:underline">Read More →</a>
+        `;
+
+                // Show all posts
+                blogs.forEach(blog => {
+                    const card = document.createElement("div");
+                    card.className = "glass border-white/10 hover:border-white/20 transition-all duration-300";
+                    card.innerHTML = `
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-white mb-2">${blog.title}</h3>
+              <p class="text-gray-400 text-sm mb-4">${blog.author} • ${new Date(blog.created_at).toLocaleDateString()}</p>
+              <p class="text-gray-300 text-sm mb-4">${blog.summary || blog.content.slice(0, 100)}...</p>
+              <a href="post.html?id=${blog.id}" class="text-acpcblue text-sm hover:underline mt-2 inline-block">Read More →</a>
+            </div>
+          `;
+                    container.appendChild(card);
+                });
+
+            } catch (e) {
+                console.error("Failed to load blogs:", e.message);
+                document.getElementById("blog-container").innerHTML = `
+          <p class="col-span-full text-center text-red-400 py-8">Failed to load blog posts. Please try again later.</p>
+        `;
+            }
+        }
+
+        // Newsletter Signup
+        document.getElementById("newsletter-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const emailInput = e.target[0];
+            const status = document.getElementById("newsletter-status");
+
+            status.textContent = "Subscribing...";
+            status.classList.remove("text-green-400", "text-red-400");
+
+            try {
+                const res = await fetch("https://db-fetcher.swayamtrial01.workers.dev/newsletter", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ email: emailInput.value })
+                });
+
+                const data = await res.json();
+
+                if (!res.ok) throw new Error(data.error || "Signup failed");
+
+                status.textContent = "Thanks for subscribing!";
+                status.classList.add("text-green-400");
+                emailInput.value = "";
+            } catch (err) {
+                console.error("Newsletter error:", err.message);
+                status.textContent = "Failed to subscribe: " + err.message;
+                status.classList.add("text-red-400");
+            }
+        });
+
+        // On DOM Load
+        window.addEventListener("DOMContentLoaded", () => {
+            renderAuthButton();
+            loadBlogs();
+        });
+    </script>
 </body>
 
 </html>
