@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ACPC - Blog Post</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src=" https://cdn.tailwindcss.com "></script>
+
+    <!-- Custom Theme Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        acpcblue: '#38BDF8',
+                        acpccyan: '#06B6D4',
+                        acpcpurple: '#A855F7'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Classes -->
+    <style>
+        .gradient-text {
+            background: linear-gradient(to right, #38BDF8, #A855F7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-white">
+
+    <!-- Header -->
+    <header class="relative p-6 bg-black/80 backdrop-blur-md border-b border-gray-700/50 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center">
+                <h1 class="text-4xl font-bold gradient-text mb-4">Amity Competitive Programming Club</h1>
+                <nav class="flex flex-wrap justify-center gap-8">
+                    <a href="../index.html" class="hover:text-acpcblue">Home</a>
+                    <a href="../pages/about.html" class="hover:text-acpcblue">About</a>
+                    <a href="../pages/events.html" class="hover:text-acpcblue">Events</a>
+                    <a href="../pages/resources.html" class="hover:text-acpcblue">Resources</a>
+                    <a href="#" class="hover:text-acpcblue">Blog</a>
+                    <a href="../pages/leaderboard.html" class="hover:text-acpcblue">Leaderboard</a>
+                    <div id="auth-button" class="ml-4">
+                        <!-- Login / Logout Button Will Be Injected Here -->
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Blog Post Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div id="post-container" class="prose prose-invert prose-lg max-w-none">
+            <h2 class="text-3xl font-bold text-white mb-2">Loading post...</h2>
+            <p class="text-gray-400 text-sm mb-4">By <span id="post-author">...</span> on <span
+                    id="post-date">...</span></p>
+            <div id="post-content" class="text-gray-300">
+                <!-- Full blog content will be injected here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="p-6 bg-black border-t border-gray-700 text-center text-sm text-gray-500">
+        © 2025 Amity Competitive Programming Club
+    </footer>
+
+    <!-- Auth Scripts -->
+    <script>
+        // Reusable auth button rendering
+        function isAuthenticated() {
+            return localStorage.getItem("acpc_token") !== null;
+        }
+
+        function renderAuthButton() {
+            const container = document.getElementById("auth-button");
+            if (isAuthenticated()) {
+                container.innerHTML = `
+          <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-full transition-all">
+            Logout
+          </button>
+        `;
+            } else {
+                container.innerHTML = `
+          <a href="../login.html" class="hover:text-acpcblue mr-4">Login</a>
+          <a href="../signup.html" class="bg-gradient-to-r from-acpcblue to-acpcpurple hover:from-acpcblue/90 hover:to-acpcpurple/90 text-white px-6 py-2 rounded-full font-semibold transition-all duration-300 hover:shadow-lg">Sign Up</a>
+        `;
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem("acpc_token");
+            localStorage.removeItem("acpc_user");
+            alert("You've been logged out.");
+            window.location.reload();
+        }
+    </script>
+
+
+    <script>
+        async function loadPost() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const blogId = urlParams.get('id');
+
+            if (!blogId) {
+                document.getElementById("post-content").innerHTML = "<p class='text-red-400'>No blog ID provided.</p>";
+                return;
+            }
+
+            try {
+                const res = await fetch(`https://db-fetcher.swayamtrial01.workers.dev/api/blogs?id=eq.${blogId}`);
+                const blogs = await res.json();
+
+                if (!blogs || blogs.length === 0) {
+                    document.getElementById("post-content").innerHTML = "<p class='text-red-400'>Blog post not found.</p>";
+                    return;
+                }
+
+                const blog = blogs[0];
+
+                // Set Title
+                document.querySelector("#post-container h2").textContent = blog.title;
+
+                // Set Author & Date
+                document.getElementById("post-author").textContent = blog.author;
+                document.getElementById("post-date").textContent = new Date(blog.created_at).toLocaleDateString();
+
+                // Set Content
+                document.getElementById("post-content").innerHTML = `<p>${blog.content.replace(/\n/g, '<br><br>')}</p>`;
+            } catch (err) {
+                console.error("Failed to load post:", err.message);
+                document.getElementById("post-content").innerHTML = `<p class="text-red-400">Error loading post: ${err.message}</p>`;
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            renderAuthButton();
+            loadPost();
+        });
+    </script>
+</body>
+
+</html>
