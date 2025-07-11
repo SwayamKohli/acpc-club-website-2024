@@ -7,7 +7,7 @@
     <title>ACPC - Blog Post</title>
 
     <!-- Tailwind CSS CDN -->
-    <script src=" https://cdn.tailwindcss.com "></script>
+    <script src="https://cdn.tailwindcss.com "></script>
 
     <!-- Custom Theme Colors -->
     <script>
@@ -18,10 +18,29 @@
                         acpcblue: '#38BDF8',
                         acpccyan: '#06B6D4',
                         acpcpurple: '#A855F7'
+                    },
+                    animation: {
+                        'float-up': 'floatUp 2s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+                        'fade-in': 'fadeIn 0.6s ease-out'
+                    },
+                    keyframes: {
+                        floatUp: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 5px #38BDF8, 0 0 15px #A855F7' },
+                            '50%': { boxShadow: '0 0 10px #38BDF8, 0 0 20px #A855F7' }
+                        },
+                        fadeIn: {
+                            from: { opacity: 0, transform: 'translateY(10px)' },
+                            to: { opacity: 1, transform: 'translateY(0)' }
+                        }
                     }
                 }
             }
-        }
+        };
     </script>
 
     <!-- Custom Classes -->
@@ -36,12 +55,71 @@
             background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .floating-element {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .post-content h3 {
+            font-size: 1.25rem;
+        }
+
+        .post-content code {
+            background: rgba(56, 189, 248, 0.1);
+            color: #38BDF8;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .post-content pre {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        .post-content blockquote {
+            border-left: 4px solid #38BDF8;
+            padding-left: 1rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: #9ca3af;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .share-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: background 0.3s;
+        }
+
+        .share-button:hover {
+            background: rgba(255, 255, 255, 0.1);
         }
     </style>
 </head>
 
 <body class="bg-gray-900 text-white">
-
     <!-- Header -->
     <header class="relative p-6 bg-black/80 backdrop-blur-md border-b border-gray-700/50 sticky top-0 z-50">
         <div class="max-w-7xl mx-auto">
@@ -49,11 +127,11 @@
                 <h1 class="text-4xl font-bold gradient-text mb-4">Amity Competitive Programming Club</h1>
                 <nav class="flex flex-wrap justify-center gap-8">
                     <a href="../index.html" class="hover:text-acpcblue">Home</a>
-                    <a href="../pages/about.html" class="hover:text-acpcblue">About</a>
-                    <a href="../pages/events.html" class="hover:text-acpcblue">Events</a>
-                    <a href="../pages/resources.html" class="hover:text-acpcblue">Resources</a>
-                    <a href="#" class="hover:text-acpcblue">Blog</a>
-                    <a href="../pages/leaderboard.html" class="hover:text-acpcblue">Leaderboard</a>
+                    <a href="about.html" class="hover:text-acpcblue">About</a>
+                    <a href="events.html" class="hover:text-acpcblue">Events</a>
+                    <a href="resources.html" class="hover:text-acpcblue">Resources</a>
+                    <a href="blog.html" class="hover:text-acpcblue">Blog</a>
+                    <a href="leaderboard.html" class="hover:text-acpcblue">Leaderboard</a>
                     <div id="auth-button" class="ml-4">
                         <!-- Login / Logout Button Will Be Injected Here -->
                     </div>
@@ -62,14 +140,70 @@
         </div>
     </header>
 
+    <!-- Floating Code Elements -->
+    <section class="relative">
+        <div class="absolute top-20 left-10 text-acpcblue/20 text-sm font-mono floating-element">post.load();</div>
+        <div class="absolute bottom-20 right-10 text-acpcpurple/20 text-sm font-mono floating-element"
+            style="animation-delay: 1s;">knowledge.share();</div>
+        <div class="absolute top-1/2 right-5 text-acpccyan/20 text-sm font-mono floating-element"
+            style="animation-delay: 2s;">reader.engage();</div>
+    </section>
+
+    <!-- Back to Blogs Button -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+        <button onclick="window.location.href='../pages/blog.html'"
+            class="bg-gradient-to-r from-acpcblue to-acpcpurple hover:from-acpcblue/90 hover:to-acpcpurple/90 text-white px-6 py-2 rounded-full font-semibold transition-all duration-300 hover:shadow-lg">
+            ← Back to Blogs
+        </button>
+    </div>
+
     <!-- Blog Post Content -->
-    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div id="post-container" class="prose prose-invert prose-lg max-w-none">
-            <h2 class="text-3xl font-bold text-white mb-2">Loading post...</h2>
-            <p class="text-gray-400 text-sm mb-4">By <span id="post-author">...</span> on <span
-                    id="post-date">...</span></p>
-            <div id="post-content" class="text-gray-300">
-                <!-- Full blog content will be injected here -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div id="post-container" class="glass rounded-2xl p-8 section-appear">
+            <div class="prose prose-invert prose-lg max-w-none">
+                <h2 id="post-title" class="text-3xl font-bold text-white mb-2">Loading post...</h2>
+                <p class="text-gray-400 text-sm mb-4">
+                    By
+                    <span id="post-author">...</span>
+                    on
+                    <span id="post-date">...</span>
+                </p>
+                <div id="post-content" class="text-gray-300 mt-6 post-content">
+                    <p>Loading blog post...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Share Section -->
+        <div class="mt-12 glass rounded-2xl p-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Found this helpful?</h3>
+                    <p class="text-gray-400">Share it with your fellow programmers!</p>
+                </div>
+                <div class="share-buttons flex-wrap">
+                    <a href="#" class="share-button" onclick="sharePost('twitter')">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+                        </svg>
+                        Twitter
+                    </a>
+                    <a href="#" class="share-button" onclick="sharePost('linkedin')">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.454C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
+                        </svg>
+                        LinkedIn
+                    </a>
+                    <a href="#" class="share-button" onclick="copyToClipboard()">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                        Copy Link
+                    </a>
+                </div>
             </div>
         </div>
     </main>
@@ -81,7 +215,6 @@
 
     <!-- Auth Scripts -->
     <script>
-        // Reusable auth button rendering
         function isAuthenticated() {
             return localStorage.getItem("acpc_token") !== null;
         }
@@ -96,8 +229,8 @@
         `;
             } else {
                 container.innerHTML = `
-          <a href="../login.html" class="hover:text-acpcblue mr-4">Login</a>
-          <a href="../signup.html" class="bg-gradient-to-r from-acpcblue to-acpcpurple hover:from-acpcblue/90 hover:to-acpcpurple/90 text-white px-6 py-2 rounded-full font-semibold transition-all duration-300 hover:shadow-lg">Sign Up</a>
+          <a href="login.html" class="hover:text-acpcblue mr-4">Login</a>
+          <a href="signup.html" class="bg-gradient-to-r from-acpcblue to-acpcpurple hover:from-acpcblue/90 hover:to-acpcpurple/90 text-white px-6 py-2 rounded-full font-semibold transition-all duration-300 hover:shadow-lg">Sign Up</a>
         `;
             }
         }
@@ -110,14 +243,14 @@
         }
     </script>
 
-
+    <!-- Post Loading & Sharing Scripts -->
     <script>
         async function loadPost() {
             const urlParams = new URLSearchParams(window.location.search);
             const blogId = urlParams.get('id');
 
             if (!blogId) {
-                document.getElementById("post-content").innerHTML = "<p class='text-red-400'>No blog ID provided.</p>";
+                document.getElementById("post-content").innerHTML = `<div class="text-center py-16"><h3 class="text-2xl font-bold text-red-400 mb-2">No Blog ID Provided</h3><p class="text-gray-400">Please check the URL and try again.</p></div>`;
                 return;
             }
 
@@ -126,25 +259,66 @@
                 const blogs = await res.json();
 
                 if (!blogs || blogs.length === 0) {
-                    document.getElementById("post-content").innerHTML = "<p class='text-red-400'>Blog post not found.</p>";
+                    document.getElementById("post-content").innerHTML = `<div class="text-center py-16"><h3 class="text-2xl font-bold text-red-400 mb-2">Blog Post Not Found</h3><p class="text-gray-400">The requested post doesn't exist or has been removed.</p></div>`;
                     return;
                 }
 
                 const blog = blogs[0];
 
-                // Set Title
-                document.querySelector("#post-container h2").textContent = blog.title;
+                document.getElementById("post-title").textContent = blog.title;
+                document.title = `${blog.title} - ACPC Blog`;
 
-                // Set Author & Date
                 document.getElementById("post-author").textContent = blog.author;
-                document.getElementById("post-date").textContent = new Date(blog.created_at).toLocaleDateString();
+                document.getElementById("post-date").textContent = new Date(blog.created_at).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
 
-                // Set Content
-                document.getElementById("post-content").innerHTML = `<p>${blog.content.replace(/\n/g, '<br><br>')}</p>`;
+                const formattedContent = blog.content
+                    .replace(/\n\n/g, '</p><p>')
+                    .replace(/\n/g, '<br>')
+                    .replace(/`([^`]+)`/g, '<code>$1</code>')
+                    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+
+                document.getElementById("post-content").innerHTML = `<p>${formattedContent}</p>`;
+
             } catch (err) {
                 console.error("Failed to load post:", err.message);
-                document.getElementById("post-content").innerHTML = `<p class="text-red-400">Error loading post: ${err.message}</p>`;
+                document.getElementById("post-content").innerHTML = `<div class="text-center py-16"><h3 class="text-2xl font-bold text-red-400 mb-2">Error Loading Post</h3><p class="text-gray-400">Something went wrong. Please try again later.</p></div>`;
             }
+        }
+
+        function sharePost(platform) {
+            const url = window.location.href;
+            const title = document.getElementById("post-title").textContent;
+
+            switch (platform) {
+                case 'twitter':
+                    window.open(` https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`);
+                    break;
+                case 'linkedin':
+                    window.open(` https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`);
+                    break;
+            }
+        }
+
+        function copyToClipboard() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                const notification = document.createElement('div');
+                notification.className = 'fixed top-4 right-4 bg-gradient-to-r from-acpcblue to-acpcpurple text-white px-6 py-3 rounded-lg shadow-lg z-50 transition-all duration-300';
+                notification.innerHTML = 'Link copied to clipboard!';
+                document.body.appendChild(notification);
+
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    notification.style.transform = 'translateY(-20px)';
+                    setTimeout(() => notification.remove(), 300);
+                }, 2000);
+            }).catch(err => {
+                console.error("Failed to copy link: ", err);
+            });
         }
 
         window.addEventListener("DOMContentLoaded", () => {

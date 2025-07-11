@@ -7,7 +7,7 @@
     <title>ACPC - Blog</title>
 
     <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com "></script>
+    <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- Custom Theme Colors -->
     <script>
@@ -20,6 +20,13 @@
                         acpcpurple: '#A855F7',
                         acpcgreen: '#48BB78',
                         acpcyellow: '#FBBF24'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite'
                     }
                 }
             }
@@ -29,20 +36,224 @@
     <!-- Custom Classes -->
     <style>
         .gradient-text {
-            background: linear-gradient(to right, #38BDF8, #A855F7);
+            background: linear-gradient(135deg, #38BDF8, #A855F7);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .glass {
             background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        .glass-hover {
+            transition: all 0.4s ease;
+        }
+
+        .glass-hover:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(56, 189, 248, 0.3);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px 0 rgba(56, 189, 248, 0.2);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at 30% 30%, rgba(56, 189, 248, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #38BDF8, #A855F7);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+            }
+
+            to {
+                box-shadow: 0 0 30px rgba(56, 189, 248, 0.6);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(56, 189, 248, 0.6);
+            }
+        }
+
+        .blog-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.1), transparent);
+            transition: left 0.8s ease;
+        }
+
+        .blog-card:hover::before {
+            left: 100%;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 25px 50px rgba(56, 189, 248, 0.2);
+        }
+
+        .featured-card {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(168, 85, 247, 0.1));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 1s ease;
+        }
+
+        .featured-card:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #38BDF8, #A855F7);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
+        }
+
+        .section-appear {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .section-appear.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .newsletter-glass {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .reading-time {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.2));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .author-avatar {
+            background: linear-gradient(135deg, #38BDF8, #A855F7);
+            animation: pulseGlow 3s ease-in-out infinite;
         }
     </style>
 </head>
 
-<body class="bg-gray-900 text-white">
+<body class="bg-gray-900 text-white overflow-x-hidden">
+    <!-- Animated Background Elements -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute top-10 left-10 w-2 h-2 bg-acpcblue rounded-full floating-element opacity-60"></div>
+        <div class="absolute top-32 right-20 w-1 h-1 bg-acpcpurple rounded-full floating-element opacity-40"
+            style="animation-delay: 1s;"></div>
+        <div class="absolute bottom-20 left-1/4 w-1.5 h-1.5 bg-acpccyan rounded-full floating-element opacity-50"
+            style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-32 right-1/3 w-1 h-1 bg-acpcblue rounded-full floating-element opacity-30"
+            style="animation-delay: 3s;"></div>
+        <div class="absolute top-1/2 left-10 w-1 h-1 bg-acpcyellow rounded-full floating-element opacity-40"
+            style="animation-delay: 4s;"></div>
+        <div class="absolute top-1/3 right-10 w-1.5 h-1.5 bg-acpcgreen rounded-full floating-element opacity-50"
+            style="animation-delay: 5s;"></div>
+    </div>
 
     <!-- Header -->
     <header class="relative p-6 bg-black/80 backdrop-blur-md border-b border-gray-700/50 sticky top-0 z-50">
@@ -54,7 +265,7 @@
                     <a href="about.html" class="nav-link hover:text-acpcblue">About</a>
                     <a href="events.html" class="nav-link hover:text-acpcblue">Events</a>
                     <a href="resources.html" class="nav-link hover:text-acpcblue">Resources</a>
-                    <a href="#" class="nav-link hover:text-acpcblue">Blog</a>
+                    <a href="#" class="nav-link hover:text-acpcblue text-acpcblue">Blog</a>
                     <a href="leaderboard.html" class="nav-link hover:text-acpcblue">Leaderboard</a>
                     <div id="auth-button" class="ml-4">
                         <!-- Login or Logout Button will be inserted here -->
@@ -65,81 +276,168 @@
     </header>
 
     <!-- Hero Section -->
-    <section class="py-20 bg-gradient-to-br from-gray-900 via-blue-900/20 to-purple-900/20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <span
-                class="inline-block px-4 py-1 mb-6 rounded-full bg-gradient-to-r from-acpcblue/20 to-acpcpurple/20 text-acpcblue border border-acpcblue/30">
-                Member Contributions
-            </span>
-            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
+    <section class="py-32 hero-gradient relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="mb-8">
+                <span
+                    class="inline-block px-6 py-2 rounded-full bg-gradient-to-r from-acpcblue/20 to-acpcpurple/20 text-acpcblue border border-acpcblue/30 text-sm font-semibold tracking-wide">
+                    📝 Member Contributions
+                </span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
                 ACPC <span class="gradient-text">Blog</span>
             </h1>
-            <p class="text-xl text-gray-300 max-w-4xl mx-auto">
-                Tutorials, contest analyses, and guides written by our club members.
+            <p class="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto mb-8 leading-relaxed">
+                Dive into tutorials, contest analyses, and programming insights written by our passionate club members.
             </p>
+            <div class="flex justify-center">
+                <div class="glass px-6 py-3 rounded-full text-gray-300 text-sm">
+                    💡 Learn • Code • Compete • Grow
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Code Elements -->
+        <div class="absolute top-20 left-10 text-acpcblue/20 text-sm font-mono floating-element">
+            blog.inspire(readers);
+        </div>
+        <div class="absolute bottom-20 right-10 text-acpcpurple/20 text-sm font-mono floating-element"
+            style="animation-delay: 1s;">
+            knowledge.share();
+        </div>
+        <div class="absolute top-1/2 right-5 text-acpccyan/20 text-sm font-mono floating-element"
+            style="animation-delay: 2s;">
+            community.learn();
         </div>
     </section>
 
     <!-- Featured Post -->
-    <section class="py-20">
+    <section class="py-20 section-appear">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-3xl font-bold text-white mb-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
                     Featured <span class="gradient-text">Post</span>
                 </h2>
+                <p class="text-gray-400 text-lg">Our most popular content this week</p>
             </div>
             <div id="featured-post"
-                class="md:flex glass border-white/10 overflow-hidden hover:border-white/20 transition-all duration-300">
-                <div
-                    class="md:w-1/3 bg-gradient-to-br from-acpcblue/10 to-acpcpurple/10 p-8 flex items-center justify-center">
-                    <span class="text-acpccyan text-xl font-semibold">Featured</span>
-                </div>
-                <div id="featured-content" class="md:w-2/3 p-6">
-                    <p class="text-gray-400">Loading featured post...</p>
+                class="featured-card rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-500">
+                <div class="flex flex-col lg:flex-row">
+                    <div
+                        class="lg:w-1/3 bg-gradient-to-br from-acpcblue/20 to-acpcpurple/20 p-8 flex items-center justify-center relative">
+                        <div class="text-center">
+                            <div
+                                class="w-20 h-20 bg-gradient-to-r from-acpcblue to-acpcpurple rounded-full flex items-center justify-center mb-4 mx-auto">
+                                <span class="text-white text-2xl font-bold">🏆</span>
+                            </div>
+                            <span class="text-acpccyan text-lg font-bold tracking-wide">FEATURED</span>
+                            <div class="mt-2 text-xs text-gray-300">Most Read This Week</div>
+                        </div>
+                    </div>
+                    <div id="featured-content" class="lg:w-2/3 p-8 relative z-10">
+                        <div class="animate-pulse">
+                            <div class="h-6 bg-gray-700 rounded w-3/4 mb-4"></div>
+                            <div class="h-4 bg-gray-700 rounded w-1/2 mb-6"></div>
+                            <div class="h-4 bg-gray-700 rounded w-full mb-2"></div>
+                            <div class="h-4 bg-gray-700 rounded w-5/6"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- All Posts -->
-    <section class="py-20 bg-gradient-to-b from-transparent to-black/30">
+    <section class="py-20 bg-gradient-to-b from-transparent to-black/30 section-appear">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
                     Latest <span class="gradient-text">Posts</span>
                 </h2>
+                <p class="text-gray-400 text-lg">Fresh content from our community</p>
             </div>
-            <div id="blog-container" class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <p class="text-center text-gray-400">Loading blog posts...</p>
+            <div id="blog-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Loading Animation -->
+                <div class="blog-card rounded-2xl p-6 animate-pulse">
+                    <div class="h-4 bg-gray-700 rounded w-3/4 mb-4"></div>
+                    <div class="h-3 bg-gray-700 rounded w-1/2 mb-6"></div>
+                    <div class="h-3 bg-gray-700 rounded w-full mb-2"></div>
+                    <div class="h-3 bg-gray-700 rounded w-5/6"></div>
+                </div>
+                <div class="blog-card rounded-2xl p-6 animate-pulse">
+                    <div class="h-4 bg-gray-700 rounded w-3/4 mb-4"></div>
+                    <div class="h-3 bg-gray-700 rounded w-1/2 mb-6"></div>
+                    <div class="h-3 bg-gray-700 rounded w-full mb-2"></div>
+                    <div class="h-3 bg-gray-700 rounded w-5/6"></div>
+                </div>
+                <div class="blog-card rounded-2xl p-6 animate-pulse">
+                    <div class="h-4 bg-gray-700 rounded w-3/4 mb-4"></div>
+                    <div class="h-3 bg-gray-700 rounded w-1/2 mb-6"></div>
+                    <div class="h-3 bg-gray-700 rounded w-full mb-2"></div>
+                    <div class="h-3 bg-gray-700 rounded w-5/6"></div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Newsletter Section -->
-    <section class="py-20 bg-gradient-to-t from-black/50 to-transparent">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl font-bold text-white mb-4">Stay Updated</h2>
-            <p class="text-gray-300 mb-6">Subscribe to our newsletter for contest updates, new blog posts, and CP tips.
-            </p>
-            <form id="newsletter-form" class="flex flex-col sm:flex-row gap-4 justify-center">
-                <input type="email" placeholder="Enter your email" required
-                    class="w-full sm:w-80 px-4 py-3 bg-gray-800 rounded-md outline-none focus:bg-gray-700">
-                <button type="submit"
-                    class="bg-gradient-to-r from-acpcblue to-acpcpurple hover:from-acpcblue/90 hover:to-acpcpurple/90 text-white px-6 py-3 rounded-md font-semibold transition-all">
-                    Subscribe
-                </button>
-            </form>
-            <p id="newsletter-status" class="mt-4 text-sm text-gray-400"></p>
+    <section class="py-20 bg-gradient-to-r from-acpcblue/5 to-acpcpurple/5 section-appear">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="newsletter-glass rounded-2xl p-8 text-center">
+                <div class="mb-6">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-r from-acpcblue to-acpcpurple rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl">📧</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Stay in the Loop</h2>
+                    <p class="text-gray-300 text-lg">Subscribe to our newsletter for contest updates, new blog posts,
+                        and exclusive CP tips.</p>
+                </div>
+                <form id="newsletter-form" class="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
+                    <input type="email" placeholder="Enter your email" required
+                        class="flex-1 px-4 py-3 bg-gray-800/50 border border-gray-700 rounded-lg outline-none focus:border-acpcblue focus:bg-gray-800/80 transition-all">
+                    <button type="submit" class="btn-primary px-6 py-3 rounded-lg font-semibold whitespace-nowrap">
+                        Subscribe
+                    </button>
+                </form>
+                <p id="newsletter-status" class="mt-4 text-sm"></p>
+            </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="p-6 bg-black border-t border-gray-700 text-center text-sm text-gray-500">
-        © 2025 Amity Competitive Programming Club
+    <footer class="p-8 bg-black border-t border-gray-700/50">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="mb-6">
+                <h3 class="text-2xl font-bold gradient-text mb-2">ACPC</h3>
+                <p class="text-gray-400">Empowering the next generation of programmers</p>
+            </div>
+            <div class="text-sm text-gray-500">
+                © 2025 Amity Competitive Programming Club. All rights reserved.
+            </div>
+        </div>
     </footer>
 
     <!-- Scripts -->
     <script>
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section-appear').forEach(section => {
+            observer.observe(section);
+        });
+
         // Auth status check
         function isAuthenticated() {
             return localStorage.getItem("acpc_token") !== null;
@@ -150,17 +448,15 @@
             const container = document.getElementById("auth-button");
             if (isAuthenticated()) {
                 container.innerHTML = `
-          <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-full transition-all">
-            Logout
-          </button>
-        `;
+                    <button onclick="logout()" class="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 hover:shadow-lg">
+                        Logout
+                    </button>
+                `;
             } else {
                 container.innerHTML = `
-          <a href="../login.html" class="hover:text-acpcblue mr-4">Login</a>
-          <a href="../signup.html" class="bg-gradient-to-r from-acpcblue to-acpcpurple hover:from-acpcblue/90 hover:to-acpcpurple/90 text-white px-6 py-2 rounded-full font-semibold transition-all duration-300 hover:shadow-lg">
-            Sign Up
-          </a>
-        `;
+                    <a href="login.html" class="nav-link hover:text-acpcblue mr-4">Login</a>
+                    <a href="signup.html" class="bg-gradient-to-r from-acpcblue to-acpcpurple hover:from-acpcblue/80 hover:to-acpcpurple/80 text-white px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 hover:shadow-lg">Sign Up</a>
+                `;
             }
         }
 
@@ -186,40 +482,89 @@
 
                 if (!blogs || blogs.length === 0) {
                     container.innerHTML = `
-            <p class="col-span-full text-center text-gray-400 py-8">No blog posts yet. Stay tuned!</p>
-          `;
+                        <div class="col-span-full text-center py-16">
+                            <div class="glass rounded-2xl p-8">
+                                <div class="text-6xl mb-4">📝</div>
+                                <h3 class="text-2xl font-bold text-white mb-2">No Posts Yet</h3>
+                                <p class="text-gray-400">Stay tuned for amazing content from our club members!</p>
+                            </div>
+                        </div>
+                    `;
                     return;
                 }
 
                 // Show featured post
                 const featuredPost = blogs[0];
                 featured.innerHTML = `
-          <h3 class="text-2xl font-bold text-white mb-4">${featuredPost.title}</h3>
-          <p class="text-gray-400 text-sm mb-4">${featuredPost.author} • ${new Date(featuredPost.created_at).toLocaleDateString()} • ${featuredPost.read_time || "5 min read"}</p>
-          <p class="text-gray-300 mb-4">${featuredPost.summary || featuredPost.content.slice(0, 120)}...</p>
-          <a href="post.html?id=${featuredPost.id}" class="text-acpcblue hover:underline">Read More →</a>
-        `;
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="author-avatar w-10 h-10 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">${featuredPost.author.charAt(0).toUpperCase()}</span>
+                        </div>
+                        <div>
+                            <div class="text-sm text-gray-300">${featuredPost.author}</div>
+                            <div class="text-xs text-gray-500">${new Date(featuredPost.created_at).toLocaleDateString()}</div>
+                        </div>
+                        <div class="ml-auto">
+                            <div class="reading-time px-3 py-1 rounded-full text-xs text-acpcblue">
+                                ⏱️ ${featuredPost.read_time || "5 min read"}
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-bold text-white mb-4 leading-tight">${featuredPost.title}</h3>
+                    <p class="text-gray-300 mb-6 leading-relaxed">${featuredPost.summary || featuredPost.content.slice(0, 150)}...</p>
+                    <a href="post.html?id=${featuredPost.id}" class="inline-flex items-center bg-gradient-to-r from-acpcblue to-acpcpurple hover:from-acpcblue/80 hover:to-acpcpurple/80 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 hover:shadow-lg">
+                        Read Full Article
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </a>
+                `;
 
                 // Show all posts
-                blogs.forEach(blog => {
+                blogs.forEach((blog, index) => {
                     const card = document.createElement("div");
-                    card.className = "glass border-white/10 hover:border-white/20 transition-all duration-300";
+                    card.className = "blog-card rounded-2xl overflow-hidden";
+                    card.style.animationDelay = `${index * 0.1}s`;
                     card.innerHTML = `
-            <div class="p-6">
-              <h3 class="text-xl font-bold text-white mb-2">${blog.title}</h3>
-              <p class="text-gray-400 text-sm mb-4">${blog.author} • ${new Date(blog.created_at).toLocaleDateString()}</p>
-              <p class="text-gray-300 text-sm mb-4">${blog.summary || blog.content.slice(0, 100)}...</p>
-              <a href="post.html?id=${blog.id}" class="text-acpcblue text-sm hover:underline mt-2 inline-block">Read More →</a>
-            </div>
-          `;
+                        <div class="p-6 relative z-10">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-8 h-8 bg-gradient-to-r from-acpcblue to-acpcpurple rounded-full flex items-center justify-center">
+                                    <span class="text-white font-bold text-xs">${blog.author.charAt(0).toUpperCase()}</span>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-300">${blog.author}</div>
+                                    <div class="text-xs text-gray-500">${new Date(blog.created_at).toLocaleDateString()}</div>
+                                </div>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2 leading-tight">${blog.title}</h3>
+                            <p class="text-gray-400 text-sm mb-4 leading-relaxed">${blog.summary || blog.content.slice(0, 100)}...</p>
+                            <div class="flex items-center justify-between">
+                                <a href="post.html?id=${blog.id}" class="text-acpcblue hover:text-acpcpurple transition-colors font-semibold text-sm inline-flex items-center">
+                                    Read More
+                                    <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                    </svg>
+                                </a>
+                                <div class="text-xs text-gray-500">
+                                    ⏱️ ${blog.read_time || "5 min"}
+                                </div>
+                            </div>
+                        </div>
+                    `;
                     container.appendChild(card);
                 });
 
             } catch (e) {
                 console.error("Failed to load blogs:", e.message);
                 document.getElementById("blog-container").innerHTML = `
-          <p class="col-span-full text-center text-red-400 py-8">Failed to load blog posts. Please try again later.</p>
-        `;
+                    <div class="col-span-full text-center py-16">
+                        <div class="glass rounded-2xl p-8">
+                            <div class="text-6xl mb-4">⚠️</div>
+                            <h3 class="text-2xl font-bold text-red-400 mb-2">Failed to Load Posts</h3>
+                            <p class="text-gray-400">Please check your connection and try again.</p>
+                        </div>
+                    </div>
+                `;
             }
         }
 
@@ -231,6 +576,7 @@
 
             status.textContent = "Subscribing...";
             status.classList.remove("text-green-400", "text-red-400");
+            status.classList.add("text-gray-400");
 
             try {
                 const res = await fetch("https://db-fetcher.swayamtrial01.workers.dev/newsletter", {
@@ -243,12 +589,14 @@
 
                 if (!res.ok) throw new Error(data.error || "Signup failed");
 
-                status.textContent = "Thanks for subscribing!";
+                status.textContent = "🎉 Thanks for subscribing!";
+                status.classList.remove("text-gray-400");
                 status.classList.add("text-green-400");
                 emailInput.value = "";
             } catch (err) {
                 console.error("Newsletter error:", err.message);
-                status.textContent = "Failed to subscribe: " + err.message;
+                status.textContent = "❌ " + err.message;
+                status.classList.remove("text-gray-400");
                 status.classList.add("text-red-400");
             }
         });
