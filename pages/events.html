@@ -318,11 +318,38 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
             animation: pulse-slow 3s ease-in-out infinite;
         }
+
+        .toast {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(168, 85, 247, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            color: white;
+            padding: 1rem 1.25rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.2);
+            position: relative;
+            overflow: hidden;
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.5s ease;
+            z-index: 9999;
+        }
+
+        .toast::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(135deg, #38BDF8, #A855F7);
+            border-radius: 9999px;
+        }
     </style>
 </head>
 
 <body class="bg-gray-900 text-white overflow-x-hidden">
-
+    <div id="toast-container" class="fixed top-5 right-5  z-[9999] flex flex-col items-end space-y-2"></div>
     <!-- Animated Background Elements -->
     <div class="floating-bg-elements"></div>
     <div class="fixed inset-0 pointer-events-none z-0">
@@ -347,6 +374,7 @@
                     <a href="resources.html" class="nav-link hover:text-acpcblue">Resources</a>
                     <a href="blog.html" class="nav-link hover:text-acpcblue">Blog</a>
                     <a href="leaderboard.html" class="nav-link hover:text-acpcblue">Leaderboard</a>
+                    <a href="dashboard.html" class="nav-link hover:text-acpcblue">Dashboard</a>
                     <div id="auth-button" class="ml-4">
                         <!-- Login or Logout Button will be inserted here -->
                     </div>
@@ -355,7 +383,6 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
     <!-- Hero Section -->
     <section class="relative py-32 hero-gradient overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
@@ -398,7 +425,6 @@
         </div>
     </section>
 
-    <!-- Quick Stats Section -->
     <!-- Quick Stats Section -->
     <section class="py-16 bg-black/20 relative z-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -553,16 +579,42 @@
                 </button>`;
             } else {
                 container.innerHTML = `
-                <a href="../login.html" class="nav-link hover:text-acpcblue mr-4">Login</a>
-                <a href="../signup.html" class="bg-gradient-to-r from-acpcblue to-acpcpurple hover:from-acpcblue/80 hover:to-acpcpurple/80 text-white px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 hover:shadow-lg">Sign Up</a>`;
+                <a href="login.html" class="nav-link hover:text-acpcblue mr-4">Login</a>
+                <a href="signup.html" class="bg-gradient-to-r from-acpcblue to-acpcpurple hover:from-acpcblue/80 hover:to-acpcpurple/80 text-white px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 hover:shadow-lg">Sign Up</a>`;
             }
         }
 
         function logout() {
             localStorage.removeItem("acpc_token");
             localStorage.removeItem("acpc_user");
-            alert("You've been logged out.");
+            showToast("You've been logged out.");
             window.location.reload();
+        }
+        function showToast(message, duration = 8000) {
+            const container = document.getElementById("toast-container");
+            if (!container) return;
+
+            const toast = document.createElement("div");
+            toast.className = "toast bg-gray-800 text-white px-4 py-3 rounded-xl shadow-lg mb-4 transition-opacity transition-transform duration-700 ease-in-out";
+            toast.innerText = message;
+
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateY(30px)';
+
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.style.opacity = '1';
+                toast.style.transform = 'translateY(0)';
+            });
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    toast.remove();
+                }, 800);
+            }, duration);
         }
 
         async function fetchEvents() {

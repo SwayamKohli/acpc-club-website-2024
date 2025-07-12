@@ -263,7 +263,7 @@
 </head>
 
 <body class="bg-gray-900 text-white overflow-x-hidden">
-    <div id="toast-container" class="fixed top-5 right-5 z-[9999] flex flex-col gap-3 pointer-events-none"></div>
+    <div id="toast-container" class="fixed top-5 right-5  z-[9999] flex flex-col items-end space-y-2"></div>
     <!-- Animated Background Elements -->
     <div class="fixed inset-0 pointer-events-none">
         <div class="absolute top-10 left-10 w-2 h-2 bg-acpcblue rounded-full floating-element opacity-60"></div>
@@ -307,8 +307,14 @@
                 </h1>
                 <nav class="flex flex-wrap justify-center gap-8">
                     <a href="../index.html" class="nav-link hover:text-acpcblue">Home</a>
+                    <a href="../pages/about.html" class="nav-link hover:text-acpcblue">About</a>
+                    <a href="../pages/events.html" class="nav-link hover:text-acpcblue">Events</a>
+                    <a href="../pages/resources.html" class="nav-link hover:text-acpcblue">Resources</a>
+                    <a href="../pages/blog.html" class="nav-link hover:text-acpcblue">Blog</a>
+                    <a href="../pages/leaderboard.html" class="nav-link hover:text-acpcblue">Leaderboard</a>
+                    <a href="../pages/dashboard.html" class="nav-link hover:text-acpcblue">Dashboard</a>
                     <div id="auth-button" class="ml-4">
-                        <!-- Auth-aware buttons will be injected -->
+                        <!-- Auth-aware buttons will be inserted here -->
                     </div>
                 </nav>
             </div>
@@ -483,23 +489,18 @@
             window.location.reload();
         }
 
-        function showToast(message, duration = 4000) {
+        function showToast(message, duration = 8000) {
             const container = document.getElementById("toast-container");
             if (!container) return;
 
             const toast = document.createElement("div");
-            toast.className = "toast";
+            toast.className = "toast bg-gray-800 text-white px-4 py-3 rounded-xl shadow-lg mb-4 transition-opacity transition-transform duration-700 ease-in-out";
             toast.innerText = message;
 
-            Object.assign(toast.style, {
-                opacity: 0,
-                transform: 'translateY(30px)',
-                transition: 'opacity 0.4s ease, transform 0.4s ease'
-            });
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateY(30px)';
 
             container.appendChild(toast);
-
-            void toast.offsetWidth;
 
             requestAnimationFrame(() => {
                 toast.style.opacity = '1';
@@ -510,10 +511,8 @@
                 toast.style.opacity = '0';
                 toast.style.transform = 'translateY(20px)';
                 setTimeout(() => {
-                    if (toast.parentNode) {
-                        toast.remove();
-                    }
-                }, 500);
+                    toast.remove();
+                }, 800);
             }, duration);
         }
 
@@ -554,7 +553,7 @@
                 localStorage.setItem("acpc_token", data.access_token);
                 localStorage.setItem("acpc_user", JSON.stringify(data.user));
                 showToast("Logged in successfully!");
-                window.location.href = "../pages/dashboard.html";
+                window.location.href = "../index.html";
             } catch (err) {
                 console.error("Login Error:", err.message);
                 showToast("Failed to log in: " + err.message);
