@@ -15,23 +15,39 @@ export default {
 		}
 
 		// Helper Function to Call Supabase Securely
-		async function querySupabase(endpoint, body = null, method = "GET") {
+		async function querySupabase(endpoint, body = null, method = "POST") {
 			const SUPABASE_URL = "https://yqcfbkrqscagaiecqbbg.supabase.co";
 			const SUPABASE_ANON_KEY = env.SUPABASE_ANON_KEY;
-			const response = await fetch(`${SUPABASE_URL}/rest/v1${endpoint}`, {
+
+			let fullEndpoint = "";
+			const normalizedEndpoint = endpoint.replace(/^\/+/, "");
+
+			// Auth routes
+			if (normalizedEndpoint === "signup" || normalizedEndpoint === "auth/v1/signup") {
+				fullEndpoint = "/auth/v1/signup";
+			} else if (normalizedEndpoint === "login" || normalizedEndpoint === "auth/v1/token") {
+				fullEndpoint = "/auth/v1/token?grant_type=password";
+			} else {
+				// All other routes go to Supabase REST API
+				fullEndpoint = `/rest/v1/${normalizedEndpoint}`;
+			}
+			const fullUrl = `${SUPABASE_URL}${fullEndpoint}`;
+			const headers = {
+				apiKey: SUPABASE_ANON_KEY,
+				"Content-Type": "application/json"
+			};
+			const response = await fetch(fullUrl, {
 				method,
-				headers: {
-					apiKey: SUPABASE_ANON_KEY,
-					Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-					"Content-Type": "application/json"
-				},
+				headers,
 				...(body && { body: JSON.stringify(body) })
 			});
+
 			if (!response.ok) {
 				const errorText = await response.text();
 				console.error("Supabase raw error:", errorText);
 				throw new Error(errorText || `Supabase returned ${response.status}`);
 			}
+
 			return await response.json();
 		}
 
@@ -39,12 +55,16 @@ export default {
 		if (url.pathname.startsWith("/auth")) {
 			const endpoint = url.pathname.replace("/auth", "");
 			let body = null;
+
 			try {
 				body = await request.json();
 			} catch (e) {
 				return new Response(JSON.stringify({ error: "Invalid JSON" }), {
 					status: 400,
-					headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
+					headers: {
+						"Content-Type": "application/json",
+						"Access-Control-Allow-Origin": "*"
+					}
 				});
 			}
 			try {

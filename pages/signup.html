@@ -3,75 +3,667 @@
 
 <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ACPC - Sign Up</title>
-    <script src="https://cdn.tailwindcss.com "></script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Theme Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        acpcblue: '#38BDF8',
+                        acpccyan: '#06B6D4',
+                        acpcpurple: '#A855F7'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+                        'shake': 'shake 0.5s ease-in-out'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Classes -->
     <style>
         .gradient-text {
-            background: linear-gradient(to right, #38BDF8, #A855F7);
+            background: linear-gradient(135deg, #38BDF8, #A855F7);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .glass {
             background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        .glass-hover {
+            transition: all 0.3s ease;
+        }
+
+        .glass-hover:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(56, 189, 248, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px 0 rgba(56, 189, 248, 0.2);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
+        }
+
+        .code-pattern {
+            background-image:
+                radial-gradient(circle at 25% 25%, rgba(56, 189, 248, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(168, 85, 247, 0.1) 0%, transparent 50%);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #38BDF8, #A855F7);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #38BDF8, #A855F7);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
+        }
+
+        .form-input {
+            background: rgba(31, 41, 55, 0.8);
+            border: 1px solid rgba(55, 65, 81, 0.5);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .form-input:focus {
+            background: rgba(31, 41, 55, 0.9);
+            border-color: rgba(56, 189, 248, 0.5);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .form-input::placeholder {
+            color: rgba(156, 163, 175, 0.7);
+        }
+
+        .signup-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .signup-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.5), transparent);
+        }
+
+        .welcome-text {
+            position: relative;
+            z-index: 10;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .feature-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.3);
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            display: none;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .success-message {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #86efac;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .loading-spinner {
+            border: 2px solid rgba(56, 189, 248, 0.3);
+            border-top: 2px solid #38BDF8;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+            }
+
+            to {
+                box-shadow: 0 0 30px rgba(56, 189, 248, 0.6);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(56, 189, 248, 0.6);
+            }
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-5px);
+            }
+
+            75% {
+                transform: translateX(5px);
+            }
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .typing-cursor {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            50% {
+                opacity: 1;
+            }
+
+            51%,
+            100% {
+                opacity: 0;
+            }
+        }
+
+        .strength-meter {
+            height: 4px;
+            background: rgba(55, 65, 81, 0.5);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .strength-fill {
+            height: 100%;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .strength-weak {
+            background: #ef4444;
+            width: 25%;
+        }
+
+        .strength-fair {
+            background: #f59e0b;
+            width: 50%;
+        }
+
+        .strength-good {
+            background: #3b82f6;
+            width: 75%;
+        }
+
+        .strength-strong {
+            background: #10b981;
+            width: 100%;
         }
     </style>
 </head>
 
-<body class="bg-gray-900 text-white">
+<body class="bg-gray-900 text-white overflow-x-hidden">
+    <!-- Animated Background Elements -->
+    <div class="fixed inset-0 pointer-events-none">
+        <div class="absolute top-10 left-10 w-2 h-2 bg-acpcblue rounded-full floating-element opacity-60"></div>
+        <div class="absolute top-32 right-20 w-1 h-1 bg-acpcpurple rounded-full floating-element opacity-40"
+            style="animation-delay: 1s;"></div>
+        <div class="absolute bottom-20 left-1/4 w-1.5 h-1.5 bg-acpccyan rounded-full floating-element opacity-50"
+            style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-32 right-1/3 w-1 h-1 bg-acpcblue rounded-full floating-element opacity-30"
+            style="animation-delay: 3s;"></div>
+        <div class="absolute top-1/2 left-10 text-acpcblue/20 text-xs font-mono floating-element">
+            while(learning) { grow(); }
+        </div>
+        <div class="absolute top-20 right-20 text-acpcpurple/20 text-xs font-mono floating-element"
+            style="animation-delay: 2s;">
+            join(community);
+        </div>
+    </div>
 
     <!-- Header -->
-    <header class="p-6 bg-black border-b border-gray-700 text-center">
-        <h1 class="text-3xl font-bold gradient-text">Amity Competitive Programming Club</h1>
-        <nav class="mt-4 space-x-6">
-            <a href="../index.html" class="hover:text-blue-400">Home</a>
-            <a href="login.html" class="hover:text-blue-400">Login</a>
-        </nav>
+    <header class="relative p-6 bg-black/80 backdrop-blur-md border-b border-gray-700/50 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center">
+                <h1 class="text-4xl font-bold gradient-text mb-4">Amity Competitive Programming Club</h1>
+                <nav class="flex flex-wrap justify-center gap-8">
+                    <a href="../index.html" class="nav-link hover:text-acpcblue">Home</a>
+                    <a href="../pages/about.html" class="nav-link hover:text-acpcblue">About</a>
+                    <a href="../pages/events.html" class="nav-link hover:text-acpcblue">Events</a>
+                    <a href="../pages/resources.html" class="nav-link hover:text-acpcblue">Resources</a>
+                    <a href="../pages/blog.html" class="nav-link hover:text-acpcblue">Blog</a>
+                    <a href="../pages/leaderboard.html" class="nav-link hover:text-acpcblue">Leaderboard</a>
+                    <a href="../pages/dashboard.html" class="nav-link hover:text-acpcblue">Dashboard</a>
+                    <div id="auth-button" class="ml-4">
+                        <!-- Auth-aware buttons will be inserted here -->
+                    </div>
+                </nav>
+            </div>
+        </div>
     </header>
 
-    <!-- Sign Up Form -->
-    <section class="py-20 flex items-center justify-center min-h-screen">
-        <div class="max-w-md w-full glass border-white/10 p-8 rounded-lg mx-auto">
-            <h2 class="text-2xl font-bold text-white mb-6 text-center">Join ACPC</h2>
-            <form id="signup-form" class="space-y-4">
-                <input type="text" placeholder="Full Name" required
-                    class="w-full px-4 py-2 bg-gray-800 rounded outline-none focus:bg-gray-700 transition-all">
-                <input type="email" placeholder="Email" required
-                    class="w-full px-4 py-2 bg-gray-800 rounded outline-none focus:bg-gray-700 transition-all">
-                <input type="password" placeholder="Create Password" required
-                    class="w-full px-4 py-2 bg-gray-800 rounded outline-none focus:bg-gray-700 transition-all">
-                <button type="submit"
-                    class="w-full mt-4 py-2 px-4 bg-gradient-to-r from-acpcblue to-acpcpurple hover:from-acpcblue/90 hover:to-acpcpurple/90 rounded-md text-white transition-all">
-                    Create Account
-                </button>
-                <p class="text-sm text-center mt-2 text-gray-400">
-                    Already have an account? <a href="login.html" class="text-acpcblue underline">Login</a>
-                </p>
-            </form>
+    <!-- Main Content -->
+    <div class="hero-gradient code-pattern min-h-screen flex items-center justify-center py-20">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+            <!-- Welcome Section -->
+            <div class="welcome-text space-y-8">
+                <div class="text-center lg:text-left">
+                    <div
+                        class="inline-block px-4 py-2 rounded-full bg-gradient-to-r from-acpcblue/20 to-acpcpurple/20 text-acpcblue border border-acpcblue/30 text-sm font-semibold tracking-wide mb-6">
+                        Welcome to ACPC
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
+                        Join the
+                        <span class="gradient-text">Elite</span>
+                        <br>
+                        Programming
+                        <span class="gradient-text">Community</span>
+                        <span class="typing-cursor text-acpcblue">|</span>
+                    </h2>
+                    <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+                        Unlock your potential in competitive programming with our vibrant community of problem solvers
+                        and algorithm enthusiasts.
+                    </p>
+                </div>
+
+                <!-- Features Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center p-4 glass rounded-xl glass-hover">
+                        <div class="feature-icon">
+                            <span class="text-2xl">🏆</span>
+                        </div>
+                        <h3 class="text-sm font-semibold text-white mb-2">Competitions</h3>
+                        <p class="text-xs text-gray-400">Weekly contests & challenges</p>
+                    </div>
+                    <div class="text-center p-4 glass rounded-xl glass-hover">
+                        <div class="feature-icon">
+                            <span class="text-2xl">👥</span>
+                        </div>
+                        <h3 class="text-sm font-semibold text-white mb-2">Community</h3>
+                        <p class="text-xs text-gray-400">200+ active members</p>
+                    </div>
+                    <div class="text-center p-4 glass rounded-xl glass-hover">
+                        <div class="feature-icon">
+                            <span class="text-2xl">📚</span>
+                        </div>
+                        <h3 class="text-sm font-semibold text-white mb-2">Resources</h3>
+                        <p class="text-xs text-gray-400">Premium learning materials</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sign Up Form -->
+            <div class="signup-card p-8 rounded-2xl shadow-2xl max-w-md mx-auto w-full">
+                <div class="text-center mb-8">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-r from-acpcblue to-acpcpurple rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white text-2xl font-bold">🚀</span>
+                    </div>
+                    <h2 class="text-2xl font-bold text-white mb-2">Create Your Account</h2>
+                    <p class="text-gray-400 text-sm">Start your coding journey with us</p>
+                </div>
+
+                <div id="error-message" class="error-message">
+                    <div class="flex items-center">
+                        <span class="text-red-400 mr-2">⚠️</span>
+                        <span id="error-text"></span>
+                    </div>
+                </div>
+
+                <div id="success-message" class="success-message">
+                    <div class="flex items-center">
+                        <span class="text-green-400 mr-2">✅</span>
+                        <span id="success-text"></span>
+                    </div>
+                </div>
+
+                <form id="signup-form" class="space-y-6">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">
+                                <span class="flex items-center">
+                                    <svg class="w-5 h-5 text-acpcblue mr-2" fill="none" stroke="currentColor"
+                                        stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M5.121 17.804A9 9 0 1119.88 6.196a9 9 0 01-14.758 11.608z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                    Full Name
+                                </span>
+                            </label>
+                            <input type="text" placeholder="Enter your full name" required
+                                class="form-input w-full px-4 py-3 rounded-lg outline-none text-white">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">
+                                <span class="flex items-center">
+                                    <svg class="w-5 h-5 text-acpcblue mr-2" fill="none" stroke="currentColor"
+                                        stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                    </svg>
+                                    Email Address
+                                </span>
+                            </label>
+                            <input type="email" placeholder="Enter your email" required
+                                class="form-input w-full px-4 py-3 rounded-lg outline-none text-white">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">
+                                <span class="flex items-center">
+                                    <svg class="w-5 h-5 text-acpcblue mr-2" fill="none" stroke="currentColor"
+                                        stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 11c-1.105 0-2 .895-2 2v1a2 2 0 004 0v-1c0-1.105-.895-2-2-2zm6-3v2a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2v-6a2 2 0 012-2V8a6 6 0 1112 0z" />
+                                    </svg>
+                                    Create Password
+                                </span>
+                            </label>
+                            <input type="password" placeholder="Create a strong password" required
+                                class="form-input w-full px-4 py-3 rounded-lg outline-none text-white"
+                                id="password-input">
+                            <div class="strength-meter">
+                                <div class="strength-fill" id="strength-fill"></div>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1" id="strength-text">Password strength: Very Weak</p>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submit-btn"
+                        class="btn-primary w-full py-3 rounded-lg text-white font-semibold text-lg relative overflow-hidden">
+                        <span id="submit-text">Create Account</span>
+                        <div class="loading-spinner hidden absolute inset-0 flex items-center justify-center">
+                            <div class="loading-spinner"></div>
+                        </div>
+                    </button>
+
+                    <div class="text-center">
+                        <p class="text-sm text-gray-400">
+                            Already have an account?
+                            <a href="../pages/login.html"
+                                class="text-acpcblue hover:text-acpcpurple transition-colors font-semibold">
+                                Sign in here
+                            </a>
+                        </p>
+                    </div>
+                </form>
+                <!--    
+                <div class="mt-6 pt-6 border-t border-gray-700/50">
+                    <p class="text-xs text-gray-500 text-center">
+                        By creating an account, you agree to our
+                        <a href="#" class="text-acpcblue hover:underline">Terms of Service</a> and
+                        <a href="#" class="text-acpcblue hover:underline">Privacy Policy</a>
+                    </p>
+                </div> -->
+            </div>
         </div>
-    </section>
+    </div>
 
     <!-- Footer -->
     <footer class="p-6 bg-black border-t border-gray-700 text-center text-sm text-gray-500">
-        © 2025 Amity Competitive Programming Club
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-4">
+                <h3 class="text-lg font-bold gradient-text mb-2">ACPC</h3>
+                <p class="text-gray-400">Empowering the next generation of programmers</p>
+            </div>
+            <div class="text-gray-500">
+                © 2025 Amity Competitive Programming Club. All rights reserved.
+            </div>
+        </div>
     </footer>
 
-    <!-- Script -->
+    <!-- Auth Scripts -->
+    <script>
+        function isAuthenticated() {
+            return localStorage.getItem("acpc_token") !== null;
+        }
+
+        function renderAuthButton() {
+            const container = document.getElementById("auth-button");
+            if (isAuthenticated()) {
+                container.innerHTML = `<button onclick="logout()" class="bg-gradient-to-r from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 hover:shadow-lg">Logout</button>`;
+            } else {
+                container.innerHTML = `<a href="../pages/login.html" class="nav-link hover:text-acpcblue mr-4">Login</a><a href="../pages/signup.html" class="bg-gradient-to-r from-acpcblue to-acpcpurple hover:from-acpcblue/80 hover:to-acpcpurple/80 text-white px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 hover:shadow-lg">Sign Up</a>`;
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem("acpc_token");
+            localStorage.removeItem("acpc_user");
+            showMessage("You've been logged out.", "success");
+            window.location.reload();
+        }
+
+        function showMessage(message, type) {
+            const errorDiv = document.getElementById("error-message");
+            const successDiv = document.getElementById("success-message");
+
+            if (type === "error") {
+                document.getElementById("error-text").textContent = message;
+                errorDiv.style.display = "block";
+                successDiv.style.display = "none";
+            } else {
+                document.getElementById("success-text").textContent = message;
+                successDiv.style.display = "block";
+                errorDiv.style.display = "none";
+            }
+        }
+
+        function hideMessages() {
+            document.getElementById("error-message").style.display = "none";
+            document.getElementById("success-message").style.display = "none";
+        }
+
+        function checkPasswordStrength(password) {
+            const strengthFill = document.getElementById("strength-fill");
+            const strengthText = document.getElementById("strength-text");
+
+            let strength = 0;
+            let text = "Very Weak";
+
+            if (password.length >= 8) strength += 1;
+            if (/[a-z]/.test(password)) strength += 1;
+            if (/[A-Z]/.test(password)) strength += 1;
+            if (/[0-9]/.test(password)) strength += 1;
+            if (/[^a-zA-Z0-9]/.test(password)) strength += 1;
+
+            strengthFill.className = "strength-fill";
+
+            if (strength <= 1) {
+                strengthFill.classList.add("strength-weak");
+                text = "Very Weak";
+            } else if (strength === 2) {
+                strengthFill.classList.add("strength-fair");
+                text = "Fair";
+            } else if (strength === 3) {
+                strengthFill.classList.add("strength-good");
+                text = "Good";
+            } else if (strength >= 4) {
+                strengthFill.classList.add("strength-strong");
+                text = "Strong";
+            }
+
+            strengthText.textContent = `Password strength: ${text}`;
+        }
+        document.getElementById("password-input").addEventListener("input", (e) => {
+            checkPasswordStrength(e.target.value);
+        });
+
+        window.addEventListener("DOMContentLoaded", renderAuthButton);
+    </script>
+
+    <!-- Signup Logic -->
     <script>
         document.getElementById("signup-form").addEventListener("submit", async (e) => {
             e.preventDefault();
+
+            const submitBtn = document.getElementById("submit-btn");
+            const submitText = document.getElementById("submit-text");
+            const loadingSpinner = submitBtn.querySelector(".loading-spinner");
+            submitText.style.opacity = "0";
+            loadingSpinner.classList.remove("hidden");
+            submitBtn.disabled = true;
+
             const name = e.target[0].value;
             const email = e.target[1].value;
             const password = e.target[2].value;
 
+            hideMessages();
+
             try {
                 const res = await fetch("https://db-fetcher.swayamtrial01.workers.dev/auth/signup", {
                     method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
+                    headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
                         email,
                         password,
@@ -87,23 +679,31 @@
 
                 if (!res.ok) {
                     let errorMessage = "Signup failed.";
-                    if (data.details.includes("email is already registered")) {
-                        errorMessage = "This email is already registered.";
-                    } else if (data.details.includes("password too weak")) {
+                    if (data.details && data.details.includes("already registered")) {
+                        errorMessage = "This email is already taken.";
+                    } else if (data.details && data.details.includes("password too weak")) {
                         errorMessage = "Password too weak. Please choose a stronger one.";
                     }
-
                     throw new Error(errorMessage);
                 }
 
-
                 localStorage.setItem("acpc_token", data.access_token);
                 localStorage.setItem("acpc_user", JSON.stringify(data.user));
-                alert("Signed up successfully!");
-                window.location.href = "dashboard.html";
+
+                showMessage("Account created successfully! Redirecting...", "success");
+
+                setTimeout(() => {
+                    window.location.href = "../pages/dashboard.html";
+                }, 2000);
+
             } catch (err) {
-                console.error("Signup Error:", err);
-                alert("Failed to sign up: " + err.message);
+                console.error("Signup Error:", err.message);
+                showMessage(err.message, "error");
+            } finally {
+
+                submitText.style.opacity = "1";
+                loadingSpinner.classList.add("hidden");
+                submitBtn.disabled = false;
             }
         });
     </script>
